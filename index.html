@@ -50,7 +50,7 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
       <img src="img/logo.png" alt="">
       <b><span>COLLECT</span><span>ESPORTS</span></b>
     </a>
-    <nav><a href="#home">Home</a><a href="#trading-cards">Trading cards</a><a href="#kolex">Kolex sets</a></nav>
+    <nav><a href="#home">Home</a><a href="#trading-cards">Trading cards</a></nav>
   </div>
 </header>
 
@@ -167,7 +167,7 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
       <p>Our goal is to preserve gaming and esports history to be celebrated.</p>
     </div>
     <div class="photo"><img src="img/home-booth.webp" alt="Card opening at the Kolex booth at an esports event" width="1400" height="933"></div>
-    <div class="ctaw"><a class="cta" id="joinBtn" href="#join">Join the community</a></div>
+    <div class="ctaw"><a class="cta" id="joinBtn" href="https://discord.gg/y9gt3vUe4S" target="_blank" rel="noopener">Join the community</a></div>
   </div></div>
   <div class="wrap vid">
     <h2>The Future of Esports Collectibles</h2>
@@ -516,11 +516,11 @@ $('gForm').onsubmit=e=>{e.preventDefault();st.q=$('gq').value;$('q').value=st.q;
 function route(){const h=location.hash.slice(1);
   const views=['vHomePage','vHub','vBrand','vHome','vList','heroBand'],show=(...v)=>views.forEach(x=>$(x).hidden=!v.includes(x));
   if(!h||h==='home'){show('vHomePage');crumbs([]);navOn('home');document.title='Collect Esports';homeVideo();scrollTo({top:0});return}
-  if(h==='join'){history.replaceState(null,'',location.pathname+location.search+'#home');toast('The community link is coming soon.');return}
+  if(h==='join'){history.replaceState(null,'',location.pathname+location.search+'#home');window.open('https://discord.gg/y9gt3vUe4S','_blank','noopener');return}
   if(h==='trading-cards'){show('vHub');navOn('trading-cards');renderHub();crumbs([['Home','#home'],['Trading cards','#trading-cards']]);document.title='Collect Esports trading cards';scrollTo({top:0});return}
   if(h.startsWith('brand-')){const b=BRANDS.find(x=>'brand-'+x.id===h);if(b){show('vBrand');navOn('trading-cards');$('bLogo').innerHTML=plate(b);$('bName').textContent=b.name;const bs=topSets(b.id);$('bText').textContent=bs.length?`${bs.length} set${bs.length>1?'s':''} so far. Pick one to see its full checklist.`:`Set lists and products for ${b.name} trading cards are coming soon.`;{const gs=new Map();for(const k of b.secs||[])gs.set(k,[]);for(const t of bs)(gs.get(t[1].category)||gs.set(t[1].category,[]).get(t[1].category)).push(t);$('bSets').innerHTML=[...gs.keys()].sort((x,y)=>b.secs?(b.secs.indexOf(x)+1||99)-(b.secs.indexOf(y)+1||99):az(x,y)).map(k=>`<section class="yr"><h3 class="yrh"><span>${esc(k)}</span><small>${gs.get(k).length?gs.get(k).length+' set'+(gs.get(k).length>1?'s':''):'Sets coming soon'}</small></h3><div class="setgrid">${gs.get(k).sort((a,b)=>(b[1].year??0)-(a[1].year??0)||az(b[1].name,a[1].name)).map(setTile).join('')}</div></section>`).join('')}$('bSets').hidden=!bs.length&&!b.secs;crumbs([['Home','#home'],['Trading cards','#trading-cards'],[b.name,'']]);scrollTo({top:0});return}}
   const sb=h.startsWith('set-')&&SETS[h.slice(4)]?brandOf(h.slice(4)):'kolex',SB=BRANDS.find(x=>x.id===sb)||BRANDS[0],bh=sb==='kolex'?'#kolex':'#brand-'+sb;
-  document.title=(sb==='kolex'?'Kolex set lists':SB.name+' set lists')+' · Collect Esports';navOn(sb==='kolex'?'kolex':'trading-cards');
+  document.title=(sb==='kolex'?'Kolex set lists':SB.name+' set lists')+' · Collect Esports';navOn('trading-cards');
   if(h.startsWith('set-')&&SETS[h.slice(4)]){if(st.set!==h.slice(4)){st.type=st.rar=st.team='';st.q='';$('q').value=''}st.set=h.slice(4);st.view='list'}
   else if(h==='all'){st.set='';st.view='list'}
   else{st.view='home';if(h!=='kolex'&&h)history.replaceState(null,'','#kolex')}

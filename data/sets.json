@@ -347,7 +347,8 @@
 "noYear": true,
 "setName": "Tout Commence Ici",
 "brand": "gentle-m8s",
-"order": "number"
+"order": "number",
+"box": "img/box/gm-tout-commence-ici.webp"
 },
 "bault-lineage-2026-s1": {
 "name": "Lineage 2026 Series One",
@@ -517,7 +518,11 @@
 "setName": "Riftbound x T1 2025 Worlds Champion Signature Edition",
 "brand": "riot-games",
 "order": "number",
-"box": "img/box/riot-rb-t1-2025-signature.webp"
+"box": "img/box/riot-rb-t1-2025-signature.webp",
+"rarOrder": [
+"Signed Showcase",
+"Showcase"
+]
 },
 "riot-rb-t1-2025-player-bundle": {
 "name": "Riftbound x T1 2025 Worlds Champion Player Bundle",
@@ -535,7 +540,11 @@
 "setName": "Riftbound Worlds Bundle 2025",
 "brand": "riot-games",
 "order": "number",
-"box": "img/box/riot-rb-worlds-bundle-2025.webp"
+"box": "img/box/riot-rb-worlds-bundle-2025.webp",
+"rarOrder": [
+"Promo",
+"Oversized Battlefield"
+]
 },
 "riot-rb-worlds-2026": {
 "name": "Riftbound x Worlds 2026 Edition",
@@ -545,5 +554,14 @@
 "brand": "riot-games",
 "order": "number",
 "box": "img/box/riot-rb-worlds-2026.webp"
+},
+"kc-blue-rising": {
+"name": "Blue Rising",
+"category": "Karmine Corp TCG",
+"year": null,
+"noYear": true,
+"setName": "Blue Rising",
+"brand": "karmine-corp",
+"box": "img/box/kc-blue-rising.webp"
 }
 }

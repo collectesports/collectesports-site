@@ -26,6 +26,13 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #bSets{padding-bottom:64px}
 .bgrp+.bgrp{margin-top:40px}.bgd{color:var(--mute);margin:-6px 0 16px;font-size:16px}
+#bSets .setgrid,#vHome .setgrid{grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+#bSets .setc,#vHome .setc{grid-template-columns:1fr;gap:0;padding:0;align-items:stretch;overflow:hidden;background:radial-gradient(90% 55% at 50% 30%,rgb(245 178 26/.16),transparent 70%),linear-gradient(180deg,#1d1a14,#0f0e0c)}
+#bSets .setc>.box,#vHome .setc>.box{display:block;width:100%;height:230px;max-height:none;object-fit:contain;padding:22px 26px 14px;transition:transform .25s ease}
+#bSets .setc>.art,#vHome .setc>.art{width:150px;height:auto;aspect-ratio:5/7;margin:20px auto 14px;transition:transform .25s ease;box-shadow:0 12px 24px rgb(0 0 0/.55)}
+#bSets .setc:hover>.box,#vHome .setc:hover>.box,#bSets .setc:hover>.art,#vHome .setc:hover>.art{transform:scale(1.05)}
+#bSets .setc>span,#vHome .setc>span{padding:14px 16px 16px;border-top:1px solid var(--line)}
+#bSets .setc h3,#vHome .setc h3{font-size:22px}
 </style>
 </head>
 <body>
@@ -277,7 +284,7 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
 .rdiv span{background:var(--rc,#8a8590);color:#0a0a0a;font:400 18px/1 Anton,Impact,sans-serif;letter-spacing:1px;text-transform:uppercase;padding:6px 14px 5px;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px)}
 .rdiv::after{content:"";flex:1;height:3px;background:var(--rc,#8a8590)}
 .empty{grid-column:1/-1;padding:48px 16px;text-align:center;color:var(--mute);background:var(--panel);border:1px dashed #3a3120;border-radius:2px}
-.r-common{--rc:#8a8590}.r-uncommon{--rc:#3fc7a8}.r-superior{--rc:#4b86ff}.r-epic{--rc:#a46bff}.r-legendary{--rc:#F5B21A}.r-mythic{--rc:#ff5a45}.r-redeemable{--rc:#ff9a3d}.r-signature-series{--rc:linear-gradient(135deg,#ff7ac8,#ffd36b,#6bffb8,#6bc8ff)}.r-rewards{--rc:#e0742a}.r-year{--rc:#F5B21A}[class*="signatures"]{--rc:linear-gradient(135deg,#ff7ac8,#ffd36b,#6bffb8,#6bc8ff)}.r-signature-series,[class*="signatures"]{--ic:#ffd36b}.r-nfts{--rc:#c9c2b4}.r-printing-plates{--rc:linear-gradient(135deg,#29d3f0,#f03ea7,#ffe23d,#9a9a9a)}.r-autographs{--rc:linear-gradient(135deg,#ffd36b,#ff7ac8)}.r-memorabilia{--rc:#c9a26b}.r-legendary-parallel{--rc:#F5B21A}.r-epic-parallel{--rc:#a46bff}.r-crosslight-parallel{--rc:#6bd6ff}.r-rare-parallel{--rc:#4b86ff}.r-se{--rc:linear-gradient(135deg,#ff4d6d,#ffd36b,#6bffb8,#6bc8ff,#c77dff)}.r-sp{--rc:linear-gradient(135deg,#ffd36b,#ff7ac8)}.r-qsr{--rc:linear-gradient(135deg,#ffe28a,#f5b21a)}.r-utr{--rc:linear-gradient(135deg,#6bc8ff,#c77dff,#ff7ac8)}.r-lr{--rc:#ff9a3d}.r-ur{--rc:#F5B21A}.r-cgr{--rc:#e0453a}.r-scr{--rc:#c77dff}.r-qr{--rc:#3fc7a8}.r-ssr{--rc:#a46bff}.r-dr{--rc:#6bd6ff}.r-sr{--rc:#4b86ff}.r-r{--rc:#8a8590}.r-redemption{--rc:#c9c2b4}.r-secret{--rc:linear-gradient(135deg,#ff7ac8,#ffd36b,#6bffb8,#6bc8ff)}.r-rare{--rc:#4b86ff}.r-essence{--rc:#e85fb0}.r-damascus-parallel{--rc:linear-gradient(135deg,#e8453c,#f7a23b,#7a1f1a)}.r-completionist-parallel{--rc:linear-gradient(135deg,#ff7ac8,#ffd36b,#6bffb8,#6bc8ff)}.r-gold-parallel{--rc:#F5B21A}.r-s-tier-parallel{--rc:#ff5a45}.r-a-tier-parallel{--rc:#a46bff}.r-platinum-parallel{--rc:#cfd6de}.r-variants{--rc:linear-gradient(135deg,#6bffb8,#6bc8ff)}.r-uncommon-parallel{--rc:#3fc7a8}.r-red-parallel{--rc:#e0453a}.r-inserts{--rc:#3fc7a8}.r-achievements{--rc:#ff9a3d}.r-base-set{--rc:#8a8590}
+.r-common{--rc:#8a8590}.r-uncommon{--rc:#3fc7a8}.r-superior{--rc:#4b86ff}.r-epic{--rc:#a46bff}.r-legendary{--rc:#F5B21A}.r-mythic{--rc:#ff5a45}.r-redeemable{--rc:#ff9a3d}.r-signature-series{--rc:linear-gradient(135deg,#ff7ac8,#ffd36b,#6bffb8,#6bc8ff)}.r-rewards{--rc:#e0742a}.r-year{--rc:#F5B21A}[class*="signatures"]{--rc:linear-gradient(135deg,#ff7ac8,#ffd36b,#6bffb8,#6bc8ff)}.r-signature-series,[class*="signatures"]{--ic:#ffd36b}.r-nfts{--rc:#c9c2b4}.r-printing-plates{--rc:linear-gradient(135deg,#29d3f0,#f03ea7,#ffe23d,#9a9a9a)}.r-autographs{--rc:linear-gradient(135deg,#ffd36b,#ff7ac8)}.r-memorabilia{--rc:#c9a26b}.r-legendary-parallel{--rc:#F5B21A}.r-epic-parallel{--rc:#a46bff}.r-crosslight-parallel{--rc:#6bd6ff}.r-rare-parallel{--rc:#4b86ff}.r-se{--rc:linear-gradient(135deg,#ff4d6d,#ffd36b,#6bffb8,#6bc8ff,#c77dff)}.r-sp{--rc:linear-gradient(135deg,#ffd36b,#ff7ac8)}.r-qsr{--rc:linear-gradient(135deg,#ffe28a,#f5b21a)}.r-utr{--rc:linear-gradient(135deg,#6bc8ff,#c77dff,#ff7ac8)}.r-lr{--rc:#ff9a3d}.r-ur{--rc:#F5B21A}.r-cgr{--rc:#e0453a}.r-scr{--rc:#c77dff}.r-qr{--rc:#3fc7a8}.r-ssr{--rc:#a46bff}.r-dr{--rc:#6bd6ff}.r-sr{--rc:#4b86ff}.r-r{--rc:#8a8590}.r-redemption{--rc:#c9c2b4}.r-signature-edition{--rc:linear-gradient(135deg,#ffd36b,#f5b21a)}.r-champion-cards{--rc:#e0453a}.r-promo{--rc:#6bc8ff}.r-secret{--rc:linear-gradient(135deg,#ff7ac8,#ffd36b,#6bffb8,#6bc8ff)}.r-rare{--rc:#4b86ff}.r-essence{--rc:#e85fb0}.r-damascus-parallel{--rc:linear-gradient(135deg,#e8453c,#f7a23b,#7a1f1a)}.r-completionist-parallel{--rc:linear-gradient(135deg,#ff7ac8,#ffd36b,#6bffb8,#6bc8ff)}.r-gold-parallel{--rc:#F5B21A}.r-s-tier-parallel{--rc:#ff5a45}.r-a-tier-parallel{--rc:#a46bff}.r-platinum-parallel{--rc:#cfd6de}.r-variants{--rc:linear-gradient(135deg,#6bffb8,#6bc8ff)}.r-uncommon-parallel{--rc:#3fc7a8}.r-red-parallel{--rc:#e0453a}.r-inserts{--rc:#3fc7a8}.r-achievements{--rc:#ff9a3d}.r-base-set{--rc:#8a8590}
 </style>
 <section id="vList" hidden>
   <a class="back" id="lBack" href="#kolex">‹ All Kolex sets</a>
@@ -406,7 +413,7 @@ function artHTML(c,cls=''){const a=ART[c.id];const pb=brandOf(c.set);if(!a)retur
 let SCOUNT=null;
 function setCounts(){if(SCOUNT)return SCOUNT;const counts=new Map();for(const c of CARDS)for(const g of [c.g,...c.also]){const v=counts.get(g)||{t:0,cover:null};v.t++;if(!v.cover||(rarRank(c.rarity)>rarRank(v.cover.rarity)&&ART[c.id]&&band(c)!==2))v.cover=ART[c.id]?c:v.cover;counts.set(g,v)}return SCOUNT=counts}
 function setTile([id,s]){const v=setCounts().get(id)||{t:0};const sig=Object.values(SETS).some(x=>x.parent===id);
-  return`<a class="setc${s.box?' hasbox':''}" href="#set-${esc(id)}">${s.box?`<img class="box" src="${esc(s.box)}" alt="" loading="lazy">`:v.cover?artHTML(v.cover):'<span class="art none"></span>'}<span><small>${esc(s.category)}${s.year||s.noYear?'':' · all years'}</small><h3>${esc(shortSet(s.name))}</h3><small>${v.t?v.t.toLocaleString('en-GB')+' cards'+(sig?' incl. signatures':''):'Checklist coming soon'}</small></span></a>`}
+  return`<a class="setc${s.box?' hasbox':''}" href="#set-${esc(id)}">${s.box?`<img class="box" src="${esc(s.box)}" alt="" loading="lazy">`:v.cover?artHTML(v.cover):'<span class="art none"></span>'}<span><small>${esc(s.category)}${s.year||s.noYear?'':' · all years'}</small><h3>${esc(shortSet(s.name))}</h3><small>${v.t?v.t.toLocaleString('en-GB')+(v.t===1?' card':' cards')+(sig?' incl. signatures':''):'Checklist coming soon'}</small></span></a>`}
 function renderHome(){
   const tops=topSets(),n=k=>KC().filter(c=>k==='all'||SETS[c.g]?.category===k).length;
   $('cats').innerHTML=['all',...CATS].map(k=>`<button class="cat" data-cat="${esc(k)}" aria-pressed="${st.cat===k}">${k==='all'?'All':esc(k)}<small>${n(k).toLocaleString('en-GB')}</small></button>`).join('');
@@ -438,13 +445,13 @@ const SORTS={set:setCmp,player:(a,b)=>az(title(a),title(b))||setCmp(a,b),team:(a
 let rows=[];
 function tileHTML(c){
   return`<div class="tile"><button class="open" data-id="${esc(c.id)}" aria-label="${esc(c.name)}">${artHTML(c)}<span class="pl${title(c).length>20?' long':''}">${esc(title(c))}</span><span class="ty">${esc(c.cat||c.type)}${c.team&&!teamCard(c)?' · '+esc(c.team):''}</span>
-    <span class="meta"><span class="rar r-${slug(c.rarity)}"><i></i>${esc(c.rarity)}</span>${c.circ?`<span class="circ">/${esc(c.circ)}</span>`:c.cp!=null?`<span class="circ">${c.cp.toLocaleString('en-GB')} ${c.cp===1?'copy':'copies'}</span>`:''}</span></button></div>`}
+    <span class="meta"><span class="rar r-${slug(c.rarity)}"><i></i>${esc(c.rarity)}</span>${c.circ?`<span class="circ">/${esc(c.circ)}</span>`:''}</span></button></div>`}
 function renderList(){
   /* inside a set, in set order: grouped by rarity, highest first, with a plain line between groups */
   const byRar=st.set&&st.sort==='set';
   const base=filtered(true);const tMin=new Map();if(byRar)for(const c of scope())tMin.set(c.rarity,Math.min(tMin.get(c.rarity)??1e9,ck(c)));
-  const byNum=SETS[st.set]?.order==='number',byOrd=SETS[st.set]?.order==='checklist',cMin=new Map();if(byOrd)for(const c of scope())cMin.set(c.cat,Math.min(cMin.get(c.cat)??1e9,c.ord??1e9));const byYr=byRar&&SETS[st.set]?.groupBy==='year',gk=c=>byYr?String(c.year||''):c.rarity,gl=k=>byYr?(k?k+' season':'Other'):(k||'Other');
-  rows=filtered().sort(byYr?(a,b)=>(b.year??0)-(a.year??0)||ck(a)-ck(b)||setCmp(a,b):byRar?(a,b)=>rarTop(a.rarity)-rarTop(b.rarity)||(a.rarity===b.rarity?0:(tMin.get(a.rarity)-tMin.get(b.rarity))||az(a.rarity,b.rarity))||(byNum?(a.ord??1e9)-(b.ord??1e9):0)||(byOrd?(cMin.get(a.cat)-cMin.get(b.cat))||az(a.team||'~',b.team||'~')||(a.ord??1e9)-(b.ord??1e9):0)||ck(a)-ck(b)||setCmp(a,b):(SORTS[st.sort]||setCmp));
+  const byNum=SETS[st.set]?.order==='number',byOrd=SETS[st.set]?.order==='checklist',cMin=new Map();if(byOrd)for(const c of scope())cMin.set(c.cat,Math.min(cMin.get(c.cat)??1e9,c.ord??1e9));const rMin=new Map();for(const c of scope()){const k=c.from+'|'+c.cat;rMin.set(k,Math.min(rMin.get(k)??1e9,c.ord??1e9))}const byRel=byRar&&SETS[st.set]?.groupBy==='release',byYr=byRar&&SETS[st.set]?.groupBy==='year',gk=c=>byRel?c.from+'|'+c.rarity:byYr?String(c.year||''):c.rarity,gl=k=>byRel?(SETS[k.split('|')[0]]?.name||'Other')+' · '+k.split('|')[1]:byYr?(k?k+' season':'Other'):(k||'Other');
+  rows=filtered().sort(byRel?(a,b)=>(SETS[b.from]?.year??0)-(SETS[a.from]?.year??0)||az(SETS[b.from]?.name||'',SETS[a.from]?.name||'')||rarTop(a.rarity)-rarTop(b.rarity)||(rMin.get(a.from+'|'+a.cat)-rMin.get(b.from+'|'+b.cat))||az(a.team||'~',b.team||'~')||(a.ord??1e9)-(b.ord??1e9):byYr?(a,b)=>(b.year??0)-(a.year??0)||ck(a)-ck(b)||setCmp(a,b):byRar?(a,b)=>rarTop(a.rarity)-rarTop(b.rarity)||(a.rarity===b.rarity?0:(tMin.get(a.rarity)-tMin.get(b.rarity))||az(a.rarity,b.rarity))||(byNum?(a.ord??1e9)-(b.ord??1e9):0)||(byOrd?(cMin.get(a.cat)-cMin.get(b.cat))||az(a.team||'~',b.team||'~')||(a.ord??1e9)-(b.ord??1e9):0)||ck(a)-ck(b)||setCmp(a,b):(SORTS[st.sort]||setCmp));
   const all=scope();
   {const s=st.set&&SETS[st.set],bx=s?(s.boxes||(s.box?[s.box]:[])):[];$('lBox').hidden=!bx.length;$('lBox').classList.toggle('many',bx.length>1);$('lBox').innerHTML=bx.map((u,i)=>`<img src="${esc(u)}" alt="${esc(s.name)} box${bx.length>1?' '+(i+1):''}">`).join('')}
   $('lTitle').textContent=st.set?SETS[st.set].name:st.q?'Search results':'All cards';
@@ -456,7 +463,7 @@ function renderList(){
   const cnt=new Map();for(const c of rows)cnt.set(gk(c),(cnt.get(gk(c))||0)+1);
   let out='',shown=0,more=false,prev=null;
   for(const c of rows){const r=gk(c),shut=fold.has(st.set+'|'+r);
-    if(r!==prev){prev=r;out+=`<button class="rdiv ${byYr?'r-year':'r-'+slug(r)}" data-rar="${esc(r)}" aria-expanded="${!shut}"><span>${esc(gl(r))}</span><small>${cnt.get(r)}</small><i aria-hidden="true"></i></button>`}
+    if(r!==prev){prev=r;out+=`<button class="rdiv ${byYr?'r-year':'r-'+slug(byRel?r.split('|')[1]:r)}" data-rar="${esc(r)}" aria-expanded="${!shut}"><span>${esc(gl(r))}</span><small>${cnt.get(r)}</small><i aria-hidden="true"></i></button>`}
     if(shut)continue;if(shown>=lim()){more=true;continue}out+=tileHTML(c);shown++}
   $('grid').innerHTML=rows.length?out:empty;$('moreBtn').hidden=!more}
 const fold=new Set();
@@ -473,7 +480,7 @@ $('grid').onclick=e=>{const rd=e.target.closest('[data-rar]');if(rd){const k=st.
 let cur='';
 function openCard(id){cur=id;const c=BYID.get(id),s=SETS[c.set]||{};
   $('dArt').innerHTML=artHTML(c);$('dName').textContent=title(c);$('dName').style.fontSize=title(c).length>24?'26px':'';$('dFull').textContent=c.name;
-  const f=[['Set',s.name],['Released in',c.from],['Also in',c.also.map(x=>SETS[x]?.name).filter(Boolean).join(', ')],['Category',s.category],['Card category',c.cat||c.type],['Rarity',c.rarity],['Circulation',c.circ?c.circ.toLocaleString('en-GB')+' made':''],['Copies in existence',c.cp!=null?c.cp.toLocaleString('en-GB')+' (December 2026)':''],['Card number',c.no?'#'+c.no:''],['Team',c.team],['Player',c.player&&c.player.toLowerCase()!==c.name.toLowerCase()?c.player:''],['Year',c.year]].filter(x=>x[1]);
+  const f=[['Set',s.name],['Released in',SETS[c.from]?.name||c.from],['Also in',c.also.map(x=>SETS[x]?.name).filter(Boolean).join(', ')],['Category',s.category],['Card category',c.cat||c.type],['Rarity',c.rarity],['Circulation',c.circ?c.circ.toLocaleString('en-GB')+' made':''],['Card number',c.no?'#'+c.no:''],['Team',c.team],['Player',c.player&&c.player.toLowerCase()!==c.name.toLowerCase()?c.player:''],['Year',c.year]].filter(x=>x[1]);
   $('dFacts').innerHTML=f.map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join('');
   const i=rows.findIndex(r=>r.id===id);$('dPrev').disabled=i<=0;$('dNext').disabled=i<0||i>=rows.length-1;
   if(!$('dlg').open)$('dlg').showModal()}
@@ -491,11 +498,12 @@ const loadZip=()=>jszipP||=new Promise((res,rej)=>{const s=document.createElemen
 /* ---------- trading cards hub ---------- */
 const BRANDS=[
   {id:'kolex',g:'p',name:'Kolex',logo:'img/brands/kolex.webp',bg:'#000'},
-  {id:'upper-deck-esports',g:'p',name:'Upper Deck Esports',logo:'img/brands/upper-deck-esports.webp',bg:'#fff'},
+  {id:'upper-deck-esports',g:'p',secs:['Call of Duty League','Overwatch League','Achievements'],name:'Upper Deck Esports',logo:'img/brands/upper-deck-esports.webp',bg:'#fff'},
   {id:'buffun',g:'p',name:'Buffun',logo:'',bg:''},
   {id:'bault',g:'p',name:'Bault',logo:'img/brands/bault.webp',bg:'#d22730'},
   {id:'gentle-m8s',g:'o',name:'Gentle M8s',logo:'img/brands/gentle-m8s.webp',bg:'#111',fit:1},
   {id:'karmine-corp',g:'o',name:'Karmine Corp',logo:'img/brands/karmine-corp.webp',bg:'#0b1626',fit:1},
+  {id:'riot-games',g:'p',name:'Riot Games',logo:'img/brands/riot-games.webp',bg:'#fff',fit:1},
   {id:'glorious-soul',g:'p',name:'Glorious Soul',logo:'img/brands/glorious-soul.webp',bg:'#111',fit:1,secs:['Riftbound','IVL']},
   {id:'geng',g:'o',name:'Gen.G',logo:'img/brands/geng.webp',bg:'#fff',fit:1},
   {id:'dplus-kia',g:'o',name:'Dplus KIA',logo:'img/brands/dplus-kia.webp',bg:'#000',fit:1},

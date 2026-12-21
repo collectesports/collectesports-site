@@ -483,27 +483,6 @@
 "R"
 ]
 },
-"gs-ivl-path-of-time": {
-"name": "Identity V - The Path of Time",
-"category": "IVL",
-"year": null,
-"setName": "Identity V - The Path of Time",
-"brand": "glorious-soul",
-"order": "number",
-"rarOrder": [
-"SE",
-"SP",
-"QSR",
-"UR",
-"CGR",
-"QR",
-"SSR",
-"DR",
-"SR",
-"R"
-],
-"noYear": true
-},
 "gs-ivl-2026-summer": {
 "name": "Identity V - Japan League Card Collection Summer 2026 Season",
 "category": "IVL",
@@ -520,5 +499,51 @@
 "SR",
 "R"
 ]
+},
+"ud-achievements": {
+"name": "Achievements",
+"category": "Achievements",
+"year": null,
+"noYear": true,
+"setName": "Achievements",
+"brand": "upper-deck-esports",
+"order": "checklist",
+"groupBy": "release"
+},
+"riot-rb-t1-2025-signature": {
+"name": "Riftbound x T1 2025 Worlds Champion Signature Edition",
+"category": "Riftbound",
+"year": 2025,
+"setName": "Riftbound x T1 2025 Worlds Champion Signature Edition",
+"brand": "riot-games",
+"order": "number",
+"box": "img/box/riot-rb-t1-2025-signature.webp"
+},
+"riot-rb-t1-2025-player-bundle": {
+"name": "Riftbound x T1 2025 Worlds Champion Player Bundle",
+"category": "Riftbound",
+"year": 2025,
+"setName": "Riftbound x T1 2025 Worlds Champion Player Bundle",
+"brand": "riot-games",
+"order": "number",
+"box": "img/box/riot-rb-t1-2025-player-bundle.webp"
+},
+"riot-rb-worlds-bundle-2025": {
+"name": "Riftbound Worlds Bundle 2025",
+"category": "Riftbound",
+"year": 2025,
+"setName": "Riftbound Worlds Bundle 2025",
+"brand": "riot-games",
+"order": "number",
+"box": "img/box/riot-rb-worlds-bundle-2025.webp"
+},
+"riot-rb-worlds-2026": {
+"name": "Riftbound x Worlds 2026 Edition",
+"category": "Riftbound",
+"year": 2026,
+"setName": "Riftbound x Worlds 2026 Edition",
+"brand": "riot-games",
+"order": "number",
+"box": "img/box/riot-rb-worlds-2026.webp"
 }
 }

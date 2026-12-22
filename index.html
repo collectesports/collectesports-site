@@ -256,7 +256,7 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
 .shead .big b{font-size:32px}
 .tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(5,minmax(0,1fr));gap:10px;align-items:end;margin-bottom:12px}
 @media(max-width:980px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .q{grid-column:1/-1}}
-.count{color:var(--mute);margin:0;font-size:15px}.cbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.pdfb{display:inline-flex;align-items:center;gap:8px;min-height:38px;color:var(--gold);border-color:rgb(245 178 26/.45)!important;font-size:14px;letter-spacing:1px;text-transform:uppercase}.pdfb:hover{background:rgb(245 178 26/.1)}.pdfb[disabled]{opacity:.6;cursor:wait}
+.count{color:var(--mute);margin:0;font-size:15px}.count b{color:var(--ink)}.count a{color:var(--gold)}.cbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.pdfb{display:inline-flex;align-items:center;gap:8px;min-height:38px;color:var(--gold);border-color:rgb(245 178 26/.45)!important;font-size:14px;letter-spacing:1px;text-transform:uppercase}.pdfb:hover{background:rgb(245 178 26/.1)}.pdfb[disabled]{opacity:.6;cursor:wait}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 @media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .tile{position:relative;display:flex;flex-direction:column;gap:2px;padding:8px 8px 10px;background:linear-gradient(180deg,#171511,#0f0e0c);border:1px solid var(--line);border-radius:2px}
@@ -297,7 +297,7 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
     <label>Card category<select id="fType"></select></label>
     <label>Rarity<select id="fRar"></select></label>
     <label>Team<select id="fTeam"></select></label>
-    <label>Sort<select id="fSort"><option value="set">Set order</option><option value="player">Player A–Z</option><option value="team">Team A–Z</option><option value="rar">Rarity, highest first</option><option value="circ">Circulation, rarest first</option></select></label>
+    <label>Sort<select id="fSort"><option value="set">Set order</option><option value="byset">By set, rarest first</option><option value="player">Player A–Z</option><option value="team">Team A–Z</option><option value="rar">Rarity, highest first</option><option value="circ">Circulation, rarest first</option></select></label>
   </div>
   <div class="cbar"><p class="count" id="count"></p><button class="ghost pdfb" id="pdfBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3v10.6l3.3-3.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4 3.3 3.3V3h2zM5 19h14v2H5z"/></svg>Checklist PDF</button></div>
   <div class="grid" id="grid"></div>
@@ -438,9 +438,24 @@ function fillFilters(){const sc=scope();
   fillSel($('fRar'),[...new Set(sc.map(c=>c.rarity).filter(Boolean))].sort((a,b)=>rarRank(a)-rarRank(b)),'All rarities',st.rar);
   fillSel($('fTeam'),[...new Set(sc.map(c=>c.team).filter(Boolean))].sort(az),'All teams',st.team);
   st.type=$('fType').value;st.rar=$('fRar').value;st.team=$('fTeam').value}
-function filtered(ignoreShow){const q=st.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  return scope().filter(c=>(!st.type||c.cat===st.type)&&(!st.rar||c.rarity===st.rar)&&(!st.team||c.team===st.team)
-    &&(!q.length||q.every(t=>c.hay.includes(t))))}
+/* exact player / team searches: show only that player's or team's cards */
+let PIDX=null;const pnOf=c=>c.pn||=(rivalPair(c)?rivalPair(c).toLowerCase().split(/\s*(?:,|&)\s*/):[title(c).toLowerCase().trim()]);
+const pidx=()=>PIDX||=(()=>{const p=new Set(),t=new Set();for(const c of CARDS){if(!teamCard(c))for(const n of pnOf(c))p.add(n);if(c.team)t.add(c.team.toLowerCase())}return{p,t}})();
+const qMode=()=>{const q=st.q.trim().toLowerCase();if(!q||st.loose)return null;const {p,t}=pidx();const k=t.has(q)?'team':p.has(q)?'player':null;return k&&{k,q,re:new RegExp('(^|[^a-z0-9_])'+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'($|[^a-z0-9_])','i')}};
+const qTest=()=>{const q=st.q.trim().toLowerCase().split(/\s+/).filter(Boolean),m=qMode();return c=>m?((m.k==='team'&&m.re.test(c.team||''))||m.re.test(c.player||c.name||'')):(!q.length||q.every(t=>c.hay.includes(t)))};
+const fTest=(skip)=>c=>(skip==='type'||!st.type||c.cat===st.type)&&(skip==='rar'||!st.rar||c.rarity===st.rar)&&(skip==='team'||!st.team||c.team===st.team);
+function filtered(ignoreShow){const qt=qTest(),ft=fTest();return scope().filter(c=>ft(c)&&qt(c))}
+/* while searching, each filter only offers values that the matching cards have */
+let facQ=null;
+function facets(){const q=st.q.trim();if(!q){if(facQ!==null){facQ=null;fillFilters()}return}
+  const key=q+'|'+st.loose+'|'+st.set+'|'+st.type+'|'+st.rar+'|'+st.team;if(key===facQ)return;facQ=key;
+  const qt=qTest(),sc=scope().filter(qt),pick=(k,f)=>[...new Set(sc.filter(fTest(k)).map(f).filter(Boolean))];
+  fillSel($('fType'),pick('type',c=>c.cat).sort(az),'All categories',st.type);
+  fillSel($('fRar'),pick('rar',c=>c.rarity).sort((a,b)=>rarRank(a)-rarRank(b)),'All rarities',st.rar);
+  fillSel($('fTeam'),pick('team',c=>c.team).sort(az),'All teams',st.team);
+  st.type=$('fType').value;st.rar=$('fRar').value;st.team=$('fTeam').value;
+  if(!st.set){const ft=fTest(),gs=new Set();for(const c of CARDS)if(ft(c)&&qt(c)){gs.add(c.g);for(const a of c.also)gs.add(a)}
+    const ts=topSets('any').filter(([id])=>gs.has(id));$('fSet').innerHTML='<option value="">All sets</option>'+ts.map(([id,s])=>`<option value="${esc(id)}">${esc(s.category+' · '+s.name)}</option>`).join('');$('fSet').value=''}}
 const ck=c=>c.circ??c.cp??1e9;
 const SORTS={set:setCmp,player:(a,b)=>az(title(a),title(b))||setCmp(a,b),team:(a,b)=>az(a.team||'~',b.team||'~')||setCmp(a,b),
   rar:(a,b)=>rarRank(b.rarity)-rarRank(a.rarity)||ck(a)-ck(b)||setCmp(a,b),circ:(a,b)=>ck(a)-ck(b)||setCmp(a,b)};
@@ -452,16 +467,20 @@ function tileHTML(c){
   return`<div class="tile"><button class="open" data-id="${esc(c.id)}" aria-label="${esc(c.name)}">${artHTML(c)}${rivalPair(c)?`<span class="pl">${esc(c.rarity)}</span><span class="ty pr">${esc(rivalPair(c))}</span>`:`<span class="pl${title(c).length>20?' long':''}">${esc(title(c))}</span>`}${brandOf(c.set)==='kolex'?`<span class="ty">${esc(c.cat||c.type)}</span>${c.team&&!teamCard(c)?`<span class="ty tm">${esc(c.team)}</span>`:''}`:`<span class="ty">${esc(c.cat||c.type)}${c.team&&!teamCard(c)?' · '+esc(c.team):''}</span>`}
     <span class="meta"><span class="rar r-${slug(rarLbl(c))}"><i></i>${esc(rarLbl(c))}</span>${c.circ?`<span class="circ">/${esc(c.circ)}</span>`:''}</span></button></div>`}
 function renderList(){
+  facets();
   /* inside a set, in set order: grouped by rarity, highest first, with a plain line between groups */
-  const byRar=(st.set||st.q)&&st.sort==='set';
+  const bySet=st.sort==='byset',byRar=((st.set||st.q)&&st.sort==='set')||bySet;
   const base=filtered(true);const tMin=new Map(),rk0=r=>!st.set&&/signature/i.test(r||'')?'Signatures':r;if(byRar)for(const c of scope())tMin.set(rk0(c.rarity),Math.min(tMin.get(rk0(c.rarity))??1e9,ck(c)));
-  const byNum=SETS[st.set]?.order==='number',byOrd=SETS[st.set]?.order==='checklist',cMin=new Map();if(byOrd)for(const c of scope())cMin.set(c.cat,Math.min(cMin.get(c.cat)??1e9,c.ord??1e9));const rMin=new Map();for(const c of scope()){const k=c.from+'|'+c.cat;rMin.set(k,Math.min(rMin.get(k)??1e9,c.ord??1e9))}const byRel=byRar&&SETS[st.set]?.groupBy==='release',byYr=byRar&&SETS[st.set]?.groupBy==='year',sq=!st.set&&byRar,rk=r=>sq&&/signature/i.test(r||'')?'Signatures':r,gk=c=>byRel?c.from+'|'+c.rarity:byYr?String(c.year||''):rk(c.rarity),gl=k=>byRel?(SETS[k.split('|')[0]]?.name||'Other')+' · '+k.split('|')[1]:byYr?(k?k+' season':'Other'):(k||'Other');
-  rows=filtered().sort(byRel?(a,b)=>(SETS[b.from]?.year??0)-(SETS[a.from]?.year??0)||az(SETS[b.from]?.name||'',SETS[a.from]?.name||'')||rarTop(a.rarity)-rarTop(b.rarity)||(rMin.get(a.from+'|'+a.cat)-rMin.get(b.from+'|'+b.cat))||az(a.team||'~',b.team||'~')||(a.ord??1e9)-(b.ord??1e9):byYr?(a,b)=>(b.year??0)-(a.year??0)||ck(a)-ck(b)||setCmp(a,b):byRar?(a,b)=>rarTop(rk0(a.rarity))-rarTop(rk0(b.rarity))||(rk0(a.rarity)===rk0(b.rarity)?0:(tMin.get(rk0(a.rarity))-tMin.get(rk0(b.rarity)))||az(rk0(a.rarity),rk0(b.rarity)))||(byNum?(a.ord??1e9)-(b.ord??1e9):0)||(byOrd?(cMin.get(a.cat)-cMin.get(b.cat))||az(a.team||'~',b.team||'~')||(a.ord??1e9)-(b.ord??1e9):0)||ck(a)-ck(b)||setCmp(a,b):(SORTS[st.sort]||setCmp));
+  const byNum=SETS[st.set]?.order==='number',byOrd=SETS[st.set]?.order==='checklist',cMin=new Map();if(byOrd)for(const c of scope())cMin.set(c.cat,Math.min(cMin.get(c.cat)??1e9,c.ord??1e9));const rMin=new Map();for(const c of scope()){const k=c.from+'|'+c.cat;rMin.set(k,Math.min(rMin.get(k)??1e9,c.ord??1e9))}const byRel=byRar&&SETS[st.set]?.groupBy==='release',byYr=byRar&&SETS[st.set]?.groupBy==='year',sq=!st.set&&byRar,rk=r=>sq&&/signature/i.test(r||'')?'Signatures':r,gk=c=>bySet?c.g:byRel?c.from+'|'+c.rarity:byYr?String(c.year||''):rk(c.rarity),gl=k=>bySet?(SETS[k]?.name||'Other'):byRel?(SETS[k.split('|')[0]]?.name||'Other')+' · '+k.split('|')[1]:byYr?(k?k+' season':'Other'):(k||'Other');
+  const sOrd=new Map(topSets('any').map(([id],i)=>[id,i]));
+  rows=filtered().sort(bySet?(a,b)=>(SETS[b.g]?.year??0)-(SETS[a.g]?.year??0)||(sOrd.get(a.g)??1e9)-(sOrd.get(b.g)??1e9)||ck(a)-ck(b)||rarRank(b.rarity)-rarRank(a.rarity)||setCmp(a,b):byRel?(a,b)=>(SETS[b.from]?.year??0)-(SETS[a.from]?.year??0)||az(SETS[b.from]?.name||'',SETS[a.from]?.name||'')||rarTop(a.rarity)-rarTop(b.rarity)||(rMin.get(a.from+'|'+a.cat)-rMin.get(b.from+'|'+b.cat))||az(a.team||'~',b.team||'~')||(a.ord??1e9)-(b.ord??1e9):byYr?(a,b)=>(b.year??0)-(a.year??0)||ck(a)-ck(b)||setCmp(a,b):byRar?(a,b)=>rarTop(rk0(a.rarity))-rarTop(rk0(b.rarity))||(rk0(a.rarity)===rk0(b.rarity)?0:(tMin.get(rk0(a.rarity))-tMin.get(rk0(b.rarity)))||az(rk0(a.rarity),rk0(b.rarity)))||(byNum?(a.ord??1e9)-(b.ord??1e9):0)||(byOrd?(cMin.get(a.cat)-cMin.get(b.cat))||az(a.team||'~',b.team||'~')||(a.ord??1e9)-(b.ord??1e9):0)||ck(a)-ck(b)||setCmp(a,b):(SORTS[st.sort]||setCmp));
   const all=scope();
   {const s=st.set&&SETS[st.set],bx=s?(s.boxes||(s.box?[s.box]:[])):[];$('lBox').hidden=!bx.length;$('lBox').classList.toggle('many',bx.length>1);$('lBox').innerHTML=bx.map((u,i)=>`<img src="${esc(u)}" alt="${esc(s.name)} box${bx.length>1?' '+(i+1):''}">`).join('')}
   $('lTitle').textContent=st.set?SETS[st.set].name:st.q?'Search results':'All cards';
   $('lTotal').textContent=all.length.toLocaleString('en-GB');$('lTotalL').textContent=st.set?'cards in set':'cards in all Kolex sets';
-  $('count').textContent=rows.length<=lim()?`${rows.length.toLocaleString('en-GB')} card${rows.length===1?'':'s'}`:`Showing ${lim().toLocaleString('en-GB')} of ${rows.length.toLocaleString('en-GB')} cards`;
+  {const m=qMode(),base=rows.length<=lim()?`${rows.length.toLocaleString('en-GB')} card${rows.length===1?'':'s'}`:`Showing ${lim().toLocaleString('en-GB')} of ${rows.length.toLocaleString('en-GB')} cards`;
+   $('count').innerHTML=esc(base)+(m?` for ${m.k} <b>${esc(st.q.trim())}</b> · <a href="#" id="looseA">show every match</a>`:st.loose&&st.q.trim()?` · <a href="#" id="looseA">only ${esc(st.q.trim())}</a>`:'');
+   const a=$('looseA');if(a)a.onclick=e=>{e.preventDefault();st.loose=!st.loose;st.limit=120;renderList()}}
   const empty=st.set&&!all.length?`<div class="empty">The checklist for this set is coming soon.</div>`:`<div class="empty">No cards match these filters.</div>`;
   pdfGrp=byRar?{gk,gl,byYr,byRel}:null;
   if(!byRar){$('grid').innerHTML=rows.length?rows.slice(0,lim()).map(tileHTML).join(''):empty;$('moreBtn').hidden=rows.length<=lim();return}
@@ -469,7 +488,7 @@ function renderList(){
   const cnt=new Map();for(const c of rows)cnt.set(gk(c),(cnt.get(gk(c))||0)+1);
   let out='',shown=0,more=false,prev=null;
   for(const c of rows){const r=gk(c),shut=fold.has(st.set+'|'+r);
-    if(r!==prev){prev=r;out+=`<button class="rdiv ${byYr?'r-year':'r-'+slug(byRel?r.split('|')[1]:r)}" data-rar="${esc(r)}" aria-expanded="${!shut}"><span>${esc(gl(r))}</span><small>${cnt.get(r)}</small><i aria-hidden="true"></i></button>`}
+    if(r!==prev){prev=r;out+=`<button class="rdiv ${byYr||bySet?'r-year':'r-'+slug(byRel?r.split('|')[1]:r)}" data-rar="${esc(r)}" aria-expanded="${!shut}"><span>${esc(gl(r))}</span><small>${cnt.get(r)}</small><i aria-hidden="true"></i></button>`}
     if(shut)continue;if(shown>=lim()){more=true;continue}out+=tileHTML(c);shown++}
   $('grid').innerHTML=rows.length?out:empty;$('moreBtn').hidden=!more}
 /* ---- checklist PDF ---- */
@@ -539,7 +558,7 @@ const fold=new Set();
 $('moreBtn').onclick=()=>{st.limit+=120;renderList()};
 /* inside a set every card is shown at once; only the all-cards and search views page */
 const lim=()=>st.set?Infinity:st.limit;
-let qT;$('q').addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(()=>{st.q=$('q').value;st.limit=120;renderList();snap()},120)});
+let qT;$('q').addEventListener('input',()=>{clearTimeout(qT);qT=setTimeout(()=>{st.q=$('q').value;st.loose=false;st.limit=120;renderList();snap()},120)});
 $('fSet').onchange=()=>{location.hash=$('fSet').value?'set-'+$('fSet').value:'all'};
 for(const [k,id] of [['type','fType'],['rar','fRar'],['team','fTeam'],['sort','fSort']])$(id).onchange=()=>{st[k]=$(id).value;st.limit=120;renderList();snap()};
 $('grid').onclick=e=>{const rd=e.target.closest('[data-rar]');if(rd){const k=st.set+'|'+rd.dataset.rar;fold.has(k)?fold.delete(k):fold.add(k);renderList();const b=[...$('grid').querySelectorAll('[data-rar]')].find(x=>x.dataset.rar===rd.dataset.rar);b?.focus();return}
@@ -589,7 +608,7 @@ function navOn(k){for(const a of document.querySelectorAll('.top nav a'))a.getAt
 function crumbs(parts){$('crumbs').parentNode.hidden=!parts.length;$('crumbs').innerHTML=parts.map(([t,u],i)=>i<parts.length-1?`<a href="${u}">${esc(t)}</a><span aria-hidden="true">›</span>`:`<span aria-current="page">${esc(t)}</span>`).join('')}
 
 /* ---------- search + routing ---------- */
-$('gForm').onsubmit=e=>{e.preventDefault();st.q=$('gq').value;$('q').value=st.q;st.type=st.rar=st.team='';st.limit=120;if(location.hash==='#all')route();else location.hash='all'};
+$('gForm').onsubmit=e=>{e.preventDefault();st.q=$('gq').value;st.loose=false;$('q').value=st.q;st.type=st.rar=st.team='';st.limit=120;if(location.hash==='#all')route();else location.hash='all'};
 function route(){const h=location.hash.slice(1);
   const views=['vHomePage','vHub','vBrand','vHome','vList','heroBand'],show=(...v)=>views.forEach(x=>$(x).hidden=!v.includes(x));
   if(!h||h==='home'){show('vHomePage');crumbs([]);navOn('home');document.title='Collect Esports';homeVideo();scrollTo({top:0});return}

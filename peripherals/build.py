@@ -11,7 +11,7 @@ e = lambda s: html.escape(str(s), quote=True)
 D = json.load(open(os.path.join(HERE, 'data/items.json'), encoding='utf-8'))
 PREVIEW = sys.argv[2] if len(sys.argv) > 2 and sys.argv[1] == '--preview' else None
 SITE = 'https://collectesports.com'
-INTRO = 'Esports mice, keyboards, headsets and mousepads made with teams, players and games. Pick a brand or a player to see their releases.'
+INTRO = 'Esports mice, keyboards, headsets, controllers and mousepads made with teams, players and games. Pick a brand or a player to see their releases.'
 link = lambda k: ('#' + k if k else '#peripherals') if PREVIEW else '/peripherals/' + (k + '/' if k else '')
 pic = lambda p: p if PREVIEW else '/peripherals/' + p
 S = 'fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"'
@@ -20,6 +20,7 @@ ICON = {
  'Keyboard': f'<rect x="5" y="18" width="54" height="28" rx="3" {S}/><path d="M13 27h2M22 27h2M31 27h2M40 27h2M49 27h2M13 37h2M22 37h20M49 37h2" {S}/>',
  'Headset': f'<path d="M12 38v-7a20 20 0 0 1 40 0v7M52 48c0 6-6 8-14 8" {S}/><rect x="8" y="34" width="10" height="16" rx="4" {S}/><rect x="46" y="34" width="10" height="16" rx="4" {S}/>',
  'Mousepad': f'<rect x="6" y="14" width="52" height="36" rx="4" {S}/><rect x="38" y="24" width="11" height="17" rx="5.5" {S}/><path d="M43.500 24v6" {S}/>',
+ 'Controller': f'<path d="M20 18h24c8 0 12 10 13 22 1 9-8 10-12 3l-3-5H22l-3 5c-4 7-13 6-12-3 1-12 5-22 13-22z" {S}/><path d="M22 24v8M18 28h8M42 26h1M46 30h1" {S}/>',
  'Earphones': f'<circle cx="18" cy="18" r="7" {S}/><circle cx="46" cy="18" r="7" {S}/><path d="M18 25v10c0 8 14 6 14 14v7M46 25v10c0 8-14 6-14 14" {S}/>',
  'Speaker tags': f'<circle cx="22" cy="32" r="15" {S}/><path d="M37 19a15 15 0 1 1 0 26" {S}/><circle cx="22" cy="32" r="5" {S}/>'}
 BRAND = {b['id']: b['name'] for b in D['brands']}
@@ -89,6 +90,6 @@ else:
     for x in views:
         d = os.path.join(HERE, x['id']) if x else HERE; os.makedirs(d, exist_ok=True)
         open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(doc(x, crumbs(x) + (page(x) if x else hub())))
-        og.make(os.path.join(d, 'share.jpg'), x['name'] if x else 'Peripherals', (x.get('sub') or 'Esports peripherals') if x else 'Mice, keyboards, headsets and mousepads', os.path.join(ROOT, 'img/logo.png'),
+        og.make(os.path.join(d, 'share.jpg'), x['name'] if x else 'Peripherals', (x.get('sub') or 'Esports peripherals') if x else 'Mice, keyboards, headsets, controllers and mousepads', os.path.join(ROOT, 'img/logo.png'),
                 plate=(os.path.join(HERE, x['logo']), x['bg'] or '#111') if x and x['logo'] else None)
 print(len(views), 'pages,', len(D['items']), 'items', '(preview)' if PREVIEW else '')

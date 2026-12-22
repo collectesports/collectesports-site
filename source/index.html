@@ -278,9 +278,18 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
 .sboxes{display:flex;flex-wrap:wrap;gap:14px;align-items:end}
 .sboxes img{width:clamp(110px,16vw,170px);height:auto;filter:drop-shadow(0 14px 24px rgb(0 0 0/.7))}
 .sboxes.many img{width:clamp(96px,12vw,150px)}
+.sboxes.pk img{width:auto;max-width:min(270px,58vw);height:clamp(140px,17vw,200px);object-fit:contain}
 .shead h2{font-size:clamp(34px,5vw,58px);margin-right:auto;letter-spacing:1.5px}
 .shead .big{margin:0}
 .shead .big b{font-size:32px}
+.pfz{color:var(--mute);font-weight:600;margin:0 0 14px}.pfz span{color:var(--gold)}
+.pff{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:0 0 14px}.pff div{padding:12px 14px;background:linear-gradient(180deg,#171511,#0f0e0c);border:1px solid var(--line);border-left:3px solid var(--gold)}.pff dt{color:var(--mute);font-size:14px;font-weight:600}.pff dd{margin:2px 0 0;font-size:18px;font-weight:700;line-height:1.25}
+.pfn{color:var(--mute);margin:0 0 18px}.pfg{margin:30px 0}
+.pfgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}@media(max-width:480px){.pfgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.pfc{display:flex;flex-direction:column;gap:3px;padding:8px 10px 12px;background:linear-gradient(180deg,#171511,#0f0e0c);border:1px solid var(--line);border-radius:2px}
+.pfi{display:grid;place-items:center;aspect-ratio:1;margin-bottom:8px;background-color:#0a0908;background-repeat:no-repeat}.pfi small{color:var(--mute);font-weight:600}
+.pfc h4{margin:0;font:400 18px/1.15 Anton,Impact,sans-serif;letter-spacing:.5px;text-transform:uppercase;overflow-wrap:anywhere}.pfc h4 b{display:inline-block;margin-right:7px;padding:2px 6px;background:var(--gold);color:var(--goldink);font:700 13px/1.2 Rajdhani,sans-serif;vertical-align:2px}
+.pfm{display:flex;flex-direction:column;font-size:14px;color:var(--mute);line-height:1.35;margin-top:3px}.pfm b{color:var(--ink)}
 .tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(5,minmax(0,1fr));gap:10px;align-items:end;margin-bottom:12px}
 @media(max-width:980px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .q{grid-column:1/-1}}
 .count{color:var(--mute);margin:0;font-size:15px}.count b{color:var(--ink)}.count a{color:var(--gold)}.cbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.pdfb{display:inline-flex;align-items:center;gap:8px;min-height:38px;color:var(--gold);border-color:rgb(245 178 26/.45)!important;font-size:14px;letter-spacing:1px;text-transform:uppercase}.pdfb:hover{background:rgb(245 178 26/.1)}.pdfb[disabled]{opacity:.6;cursor:wait}
@@ -318,7 +327,8 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
 <section id="vList" hidden>
   <a class="back" id="lBack" href="#kolex">‹ All Kolex sets</a>
   <div class="shead"><span id="lBox" class="sboxes" hidden></span><h2 id="lTitle">All cards</h2><div class="big"><div><b id="lTotal">–</b><small id="lTotalL">cards in set</small></div></div></div>
-  <div class="tools">
+  <div id="lProf" hidden></div>
+  <div class="tools" id="lTools">
     <label class="q">Search<input id="q" type="search" placeholder="Player, team, card category…" autocomplete="off"></label>
     <label>Set<select id="fSet"></select></label>
     <label>Card category<select id="fType"></select></label>
@@ -326,7 +336,7 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
     <label>Team<select id="fTeam"></select></label>
     <label>Sort<select id="fSort"><option value="set">Set order</option><option value="byset">By set, rarest first</option><option value="player">Player A–Z</option><option value="team">Team A–Z</option><option value="rar">Rarity, highest first</option><option value="circ">Circulation, rarest first</option></select></label>
   </div>
-  <div class="cbar"><p class="count" id="count"></p><button class="ghost pdfb" id="pdfBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3v10.6l3.3-3.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4 3.3 3.3V3h2zM5 19h14v2H5z"/></svg>Checklist PDF</button></div>
+  <div class="cbar" id="lCbar"><p class="count" id="count"></p><button class="ghost pdfb" id="pdfBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3v10.6l3.3-3.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4 3.3 3.3V3h2zM5 19h14v2H5z"/></svg>Checklist PDF</button></div>
   <div class="grid" id="grid"></div>
   <button class="ghost more" id="moreBtn" hidden>Show more cards</button>
 </section>
@@ -449,7 +459,7 @@ function artHTML(c,cls=''){const a=ART[c.id];const pb=brandOf(c.set);if(!a)retur
 let SCOUNT=null;
 function setCounts(){if(SCOUNT)return SCOUNT;const counts=new Map();for(const c of CARDS)for(const g of [c.g,...c.also]){const v=counts.get(g)||{t:0,cover:null};v.t++;if(!v.cover||(rarRank(c.rarity)>rarRank(v.cover.rarity)&&ART[c.id]&&band(c)!==2))v.cover=ART[c.id]?c:v.cover;counts.set(g,v)}return SCOUNT=counts}
 function setTile([id,s]){const v=setCounts().get(id)||{t:0};const sig=Object.values(SETS).some(x=>x.parent===id);
-  return`<a class="setc${s.box?' hasbox':''}" href="#set-${esc(id)}">${s.box?`<img class="box" src="${esc(s.box)}" alt="" loading="lazy">`:v.cover?artHTML(v.cover):'<span class="art none"></span>'}<span><small>${esc(s.category)}${s.year||s.noYear?'':' · all years'}</small><h3>${esc(shortSet(s.name))}</h3><small>${v.t?v.t.toLocaleString('en-GB')+(v.t===1?' card':' cards')+(sig?' incl. signatures':''):'Checklist coming soon'}</small></span></a>`}
+  return`<a class="setc${s.box?' hasbox':''}" href="#set-${esc(id)}">${s.box?`<img class="box" src="${esc(s.box)}" alt="" loading="lazy">`:v.cover?artHTML(v.cover):'<span class="art none"></span>'}<span><small>${esc(s.category)}${s.year||s.noYear?'':' · all years'}</small><h3>${esc(shortSet(s.name))}</h3><small>${v.t?v.t.toLocaleString('en-GB')+(v.t===1?' card':' cards')+(sig?' incl. signatures':''):s.profile?s.profile.total.toLocaleString('en-GB')+' card designs · release profile':'Checklist coming soon'}</small></span></a>`}
 function renderHome(){
   const tops=topSets(),n=k=>KC().filter(c=>k==='all'||SETS[c.g]?.category===k).length;
   $('cats').innerHTML=['all',...CATS].map(k=>`<button class="cat" data-cat="${esc(k)}" aria-pressed="${st.cat===k}">${k==='all'?'All':esc(k)}<small>${n(k).toLocaleString('en-GB')}</small></button>`).join('');
@@ -500,6 +510,8 @@ const rivalPair=c=>{const re=PAIRS[c.rarity];if(!re||!re.test(c.player||''))retu
 function tileHTML(c){
   return`<div class="tile"><button class="open" data-id="${esc(c.id)}" aria-label="${esc(c.name)}">${artHTML(c)}${rivalPair(c)?`<span class="pl">${esc(c.rarity)}</span><span class="ty pr">${esc(rivalPair(c))}</span>`:`<span class="pl${title(c).length>20?' long':''}">${esc(title(c))}</span>`}${brandOf(c.set)==='kolex'?`<span class="ty">${esc(c.cat||c.type)}</span>${c.team&&!teamCard(c)?`<span class="ty tm">${esc(c.team)}</span>`:''}`:`<span class="ty">${esc(c.cat||c.type)}${c.team&&!teamCard(c)?' · '+esc(c.team):''}</span>`}
     <span class="meta"><span class="rar r-${slug(rarLbl(c))}"><i></i>${esc(rarLbl(c))}</span>${c.circ?`<span class="circ">/${esc(c.circ)}</span>`:''}</span></button></div>`}
+/* release profile: pack details, pull rates and card types, for sets with a `profile` in sets.json */
+const profHTML=p=>`<p class="pfz"><span lang="zh">${esc(p.zh)}</span> · Based on: ${esc(p.lineup)}</p><dl class="pff">${p.facts.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>${p.note?`<p class="pfn">${esc(p.note)}</p>`:''}${p.odds?`<h3 class="yrh"><span>Pull rates</span></h3><dl class="pff">${p.odds.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`:''}${p.oddsNote?`<p class="pfn">${esc(p.oddsNote)}</p>`:''}${p.groups.map(g=>`<section class="pfg"><h3 class="yrh"><span>${esc(g.name)}</span><small>${g.cards.length} type${g.cards.length>1?'s':''}</small></h3><div class="pfgrid">${g.cards.map(c=>`<article class="pfc">${c.cell!=null?`<span class="pfi" role="img" aria-label="Sample ${esc(c.name)}" style="background-image:url(${esc(p.sheet[0])});background-size:500% ${p.sheet[1]*100}%;background-position:${c.cell%5*25}% ${p.sheet[1]>1?Math.floor(c.cell/5)/(p.sheet[1]-1)*100:0}%"></span>`:p.soon?`<span class="pfi" role="img" aria-label="Image coming soon" style="background:#0a0908 url(${esc(p.soon)}) center/contain no-repeat"></span>`:'<span class="pfi"><small>Image coming soon</small></span>'}<h4>${c.code?`<b>${esc(c.code)}</b>`:''}${esc(c.name)}</h4><span class="ty" lang="zh">${esc(c.zh)}</span><span class="pfm">${[c.count?`<b>${c.count}</b> design${c.count>1?'s':''}`:'',c.odds?`Pull rate <b>${esc(c.odds)}</b>`:'',c.run?esc(c.run):''].filter(Boolean).map(x=>`<span>${x}</span>`).join('')}</span></article>`).join('')}</div></section>`).join('')}<p class="pfn">Translated from Buffun's Chinese product sheets. Pictures are Buffun's samples; the printed cards may differ.</p>`;
 function renderList(){
   facets();
   /* inside a set, in set order: grouped by rarity, highest first, with a plain line between groups */
@@ -509,13 +521,14 @@ function renderList(){
   const sOrd=new Map(topSets('any').map(([id],i)=>[id,i]));
   rows=filtered().sort(bySet?(a,b)=>(SETS[b.g]?.year??0)-(SETS[a.g]?.year??0)||(sOrd.get(a.g)??1e9)-(sOrd.get(b.g)??1e9)||ck(a)-ck(b)||rarRank(b.rarity)-rarRank(a.rarity)||setCmp(a,b):byRel?(a,b)=>(SETS[b.from]?.year??0)-(SETS[a.from]?.year??0)||az(SETS[b.from]?.name||'',SETS[a.from]?.name||'')||rarTop(a.rarity)-rarTop(b.rarity)||(rMin.get(a.from+'|'+a.cat)-rMin.get(b.from+'|'+b.cat))||az(a.team||'~',b.team||'~')||(a.ord??1e9)-(b.ord??1e9):byYr?(a,b)=>(b.year??0)-(a.year??0)||ck(a)-ck(b)||setCmp(a,b):byRar?(a,b)=>rarTop(rk0(a.rarity))-rarTop(rk0(b.rarity))||(rk0(a.rarity)===rk0(b.rarity)?0:(tMin.get(rk0(a.rarity))-tMin.get(rk0(b.rarity)))||az(rk0(a.rarity),rk0(b.rarity)))||(byNum?(a.ord??1e9)-(b.ord??1e9):0)||(byOrd?(cMin.get(a.cat)-cMin.get(b.cat))||az(a.team||'~',b.team||'~')||(a.ord??1e9)-(b.ord??1e9):0)||ck(a)-ck(b)||setCmp(a,b):(SORTS[st.sort]||setCmp));
   const all=scope();
-  {const s=st.set&&SETS[st.set],bx=s?(s.boxes||(s.box?[s.box]:[])):[];$('lBox').hidden=!bx.length;$('lBox').classList.toggle('many',bx.length>1);$('lBox').innerHTML=bx.map((u,i)=>`<img src="${esc(u)}" alt="${esc(s.name)} box${bx.length>1?' '+(i+1):''}">`).join('')}
+  {const s=st.set&&SETS[st.set],bx=s?(s.boxes||(s.box?[s.box]:[])):[];$('lBox').hidden=!bx.length;$('lBox').classList.toggle('many',bx.length>1);$('lBox').classList.toggle('pk',!!s?.profile);$('lBox').innerHTML=bx.map((u,i)=>`<img src="${esc(u)}" alt="${esc(s.name)} box${bx.length>1?' '+(i+1):''}">`).join('')}
   $('lTitle').textContent=st.set?SETS[st.set].name:st.q?'Search results':'All cards';
   $('lTotal').textContent=all.length.toLocaleString('en-GB');$('lTotalL').textContent=st.set?'cards in set':'cards in all Kolex sets';
   {const m=qMode(),base=rows.length<=lim()?`${rows.length.toLocaleString('en-GB')} card${rows.length===1?'':'s'}`:`Showing ${lim().toLocaleString('en-GB')} of ${rows.length.toLocaleString('en-GB')} cards`;
    $('count').innerHTML=esc(base)+(m?` for ${m.k} <b>${esc(st.q.trim())}</b> · <a href="#" id="looseA">show every match</a>`:st.loose&&st.q.trim()?` · <a href="#" id="looseA">only ${esc(st.q.trim())}</a>`:'');
    const a=$('looseA');if(a)a.onclick=e=>{e.preventDefault();st.loose=!st.loose;st.limit=120;renderList()}}
-  const empty=st.set&&!all.length?`<div class="empty">The checklist for this set is coming soon.</div>`:`<div class="empty">No cards match these filters.</div>`;
+  const pf=st.set&&SETS[st.set].profile;$('lProf').hidden=!pf;$('lProf').innerHTML=pf?profHTML(pf):'';$('lTools').hidden=$('lCbar').hidden=!!pf&&!all.length;if(pf&&!all.length){$('lTotal').textContent=pf.total.toLocaleString('en-GB');$('lTotalL').textContent='card designs'}
+  const empty=st.set&&!all.length?`<div class="empty">${pf?'The player-by-player checklist':'The checklist'} for this set is coming soon.</div>`:`<div class="empty">No cards match these filters.</div>`;
   pdfGrp=byRar?{gk,gl,byYr,byRel}:null;
   if(!byRar){$('grid').innerHTML=rows.length?rows.slice(0,lim()).map(tileHTML).join(''):empty;$('moreBtn').hidden=rows.length<=lim();return}
   /* rarity groups: each divider is a button that folds its group away */
@@ -630,7 +643,7 @@ $('vExport').addEventListener('click',async e=>{const b=e.target.closest('[data-
 const BRANDS=[
   {id:'kolex',g:'p',name:'Kolex',logo:'img/brands/kolex.webp',bg:'#000'},
   {id:'upper-deck-esports',g:'p',secs:['Call of Duty League','Overwatch League','Achievements'],name:'Upper Deck Esports',logo:'img/brands/upper-deck-esports.webp',bg:'#fff'},
-  {id:'buffun',g:'p',name:'Buffun',logo:'',bg:''},
+  {id:'buffun',g:'p',name:'Buffun',logo:'img/brands/buffun.webp',bg:'#fff',fit:1},
   {id:'bault',g:'p',name:'Bault',logo:'img/brands/bault.webp',bg:'#d22730'},
   {id:'gentle-m8s',g:'o',name:'Gentle M8s',logo:'img/brands/gentle-m8s.webp',bg:'#111',fit:1},
   {id:'karmine-corp',g:'o',name:'Karmine Corp',logo:'img/brands/karmine-corp.webp',bg:'#0b1626',fit:1},
@@ -668,11 +681,11 @@ function route(){const h=routeKey();
   if(h==='join'){history.replaceState(null,'',CLEAN?location.pathname:location.pathname+location.search+'#home');window.open('https://discord.gg/y9gt3vUe4S','_blank','noopener');return}
   if(SOON[h]){const s=SOON[h];show('vSoon');navOn(h);$('soonIco').innerHTML=document.querySelector(`.sgrid a[href="#${h}"] .plate`).innerHTML;$('soonName').textContent=s[0];$('soonText').textContent=s[1];crumbs([['Home','#home'],[s[0],'#'+h]]);document.title=s[0]+' · Collect Esports';scrollTo({top:0});return}
   if(h==='trading-cards'){show('vHub');navOn('trading-cards');renderHub();crumbs([['Home','#home'],['Trading cards','#trading-cards']]);document.title='Collect Esports trading cards';scrollTo({top:0});return}
-  if(h.startsWith('brand-')){const b=BRANDS.find(x=>'brand-'+x.id===h);if(b){show('vBrand');navOn('trading-cards');$('bLogo').innerHTML=plate(b);$('bName').textContent=b.name;const bs=topSets(b.id);$('bText').textContent=bs.length?`${bs.length} set${bs.length>1?'s':''} so far. Pick one to see its full checklist.`:`Set lists and products for ${b.name} trading cards are coming soon.`;{const gs=new Map();for(const k of b.secs||[])gs.set(k,[]);for(const t of bs)(gs.get(t[1].category)||gs.set(t[1].category,[]).get(t[1].category)).push(t);$('bSets').innerHTML=[...gs.keys()].sort((x,y)=>b.secs?(b.secs.indexOf(x)+1||99)-(b.secs.indexOf(y)+1||99):az(x,y)).map(k=>`<section class="yr"><h3 class="yrh"><span>${esc(k)}</span><small>${gs.get(k).length?gs.get(k).length+' set'+(gs.get(k).length>1?'s':''):'Sets coming soon'}</small></h3><div class="setgrid">${gs.get(k).sort((a,b)=>(b[1].year??0)-(a[1].year??0)||az(b[1].name,a[1].name)).map(setTile).join('')}</div></section>`).join('')}$('bSets').hidden=!bs.length&&!b.secs;crumbs([['Home','#home'],['Trading cards','#trading-cards'],[b.name,'']]);scrollTo({top:0});return}}
+  if(h.startsWith('brand-')){const b=BRANDS.find(x=>'brand-'+x.id===h);if(b){show('vBrand');navOn('trading-cards');$('bLogo').innerHTML=plate(b);$('bName').textContent=b.name;const bs=topSets(b.id);$('bText').textContent=bs.length?`${bs.length} set${bs.length>1?'s':''} so far. Pick one to see its ${bs.every(([,s])=>s.profile)?'card types, pack details and pull rates':'full checklist'}.`:`Set lists and products for ${b.name} trading cards are coming soon.`;{const gs=new Map();for(const k of b.secs||[])gs.set(k,[]);for(const t of bs)(gs.get(t[1].category)||gs.set(t[1].category,[]).get(t[1].category)).push(t);$('bSets').innerHTML=[...gs.keys()].sort((x,y)=>b.secs?(b.secs.indexOf(x)+1||99)-(b.secs.indexOf(y)+1||99):az(x,y)).map(k=>`<section class="yr"><h3 class="yrh"><span>${esc(k)}</span><small>${gs.get(k).length?gs.get(k).length+' set'+(gs.get(k).length>1?'s':''):'Sets coming soon'}</small></h3><div class="setgrid">${gs.get(k).sort((a,b)=>(b[1].year??0)-(a[1].year??0)||az(b[1].name,a[1].name)).map(setTile).join('')}</div></section>`).join('')}$('bSets').hidden=!bs.length&&!b.secs;crumbs([['Home','#home'],['Trading cards','#trading-cards'],[b.name,'']]);scrollTo({top:0});return}}
   const sb=h.startsWith('set-')&&SETS[h.slice(4)]?brandOf(h.slice(4)):'kolex',SB=BRANDS.find(x=>x.id===sb)||BRANDS[0],bh=sb==='kolex'?'#kolex':'#brand-'+sb;
   document.title=(sb==='kolex'?'Kolex set lists':SB.name+' set lists')+' · Collect Esports';navOn('trading-cards');
   if(h==='export'){show('vExport');crumbs([['Home','#home'],['Trading cards','#trading-cards'],['Kolex','#kolex'],['Pictures','']]);return}
-  if(h.startsWith('set-')&&SETS[h.slice(4)]){document.title=SETS[h.slice(4)].name+' checklist · '+SB.name+' · Collect Esports';if(st.set!==h.slice(4)){st.type=st.rar=st.team='';st.q='';$('q').value=''}st.set=h.slice(4);st.view='list'}
+  if(h.startsWith('set-')&&SETS[h.slice(4)]){document.title=SETS[h.slice(4)].name+(SETS[h.slice(4)].profile?' · ':' checklist · ')+SB.name+' · Collect Esports';if(st.set!==h.slice(4)){st.type=st.rar=st.team='';st.q='';$('q').value=''}st.set=h.slice(4);st.view='list'}
   else if(h==='all'){st.set='';st.view='list'}
   else{st.view='home';if(h!=='kolex'&&h)history.replaceState(null,'',CLEAN?'/kolex/':'#kolex')}
   show(...(st.view==='home'?['vHome','heroBand']:['vList']));

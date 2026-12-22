@@ -268,11 +268,12 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
 .tile .art{margin-bottom:6px}
 .pl{font:400 19px/1.1 Anton,Impact,sans-serif;letter-spacing:.5px;text-transform:uppercase;overflow-wrap:anywhere}
 .pl.long{font-size:15px}
-.ty{font-size:14px;font-weight:600;color:var(--mute);line-height:1.25}
+.ty{font-size:14px;font-weight:600;color:var(--mute);line-height:1.25}.ty.pr{color:var(--ink,#f4efe4);font-weight:700;letter-spacing:.5px}
 .meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13px;margin-top:4px}
 .rar{display:inline-flex;align-items:center;gap:5px;font-weight:700}
 .rar i{width:9px;height:9px;border-radius:2px;background:var(--rc,#8a8590)}
 .circ{color:var(--mute)}
+
 .more{display:block;margin:22px auto 48px}
 .rdiv{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin:14px 0 0;padding:0;min-height:44px;background:transparent;border-radius:0;width:100%;text-align:left;cursor:pointer}
 .rdiv small{order:2;font:700 15px/1 Rajdhani,sans-serif;color:var(--mute);letter-spacing:1px}
@@ -444,9 +445,12 @@ const ck=c=>c.circ??c.cp??1e9;
 const SORTS={set:setCmp,player:(a,b)=>az(title(a),title(b))||setCmp(a,b),team:(a,b)=>az(a.team||'~',b.team||'~')||setCmp(a,b),
   rar:(a,b)=>rarRank(b.rarity)-rarRank(a.rarity)||ck(a)-ck(b)||setCmp(a,b),circ:(a,b)=>ck(a)-ck(b)||setCmp(a,b)};
 let rows=[];
+const rarLbl=c=>/signature/i.test(c.rarity||'')?'Signature Series':c.rarity;
+const PAIRS={'Rival Signatures':/^.*?rivals\s+/i,'Duo Signatures':/^.*?duos\s+/i,'Duos Signatures':/^duos signatures\s+/i,'Trios Signatures':/^trios signatures\s+/i};
+const rivalPair=c=>{const re=PAIRS[c.rarity];if(!re||!re.test(c.player||''))return'';const n=c.player.replace(re,'').split(/\s+(?:and|&)\s+/i);return(n.length>2?n.slice(0,-1).join(', ')+' & '+n[n.length-1]:n.join(' & ')).toUpperCase()};
 function tileHTML(c){
-  return`<div class="tile"><button class="open" data-id="${esc(c.id)}" aria-label="${esc(c.name)}">${artHTML(c)}<span class="pl${title(c).length>20?' long':''}">${esc(title(c))}</span><span class="ty">${esc(c.cat||c.type)}${c.team&&!teamCard(c)?' · '+esc(c.team):''}</span>
-    <span class="meta"><span class="rar r-${slug(c.rarity)}"><i></i>${esc(c.rarity)}</span>${c.circ?`<span class="circ">/${esc(c.circ)}</span>`:''}</span></button></div>`}
+  return`<div class="tile"><button class="open" data-id="${esc(c.id)}" aria-label="${esc(c.name)}">${artHTML(c)}${rivalPair(c)?`<span class="pl">${esc(c.rarity)}</span><span class="ty pr">${esc(rivalPair(c))}</span>`:`<span class="pl${title(c).length>20?' long':''}">${esc(title(c))}</span>`}${brandOf(c.set)==='kolex'?`<span class="ty">${esc(c.cat||c.type)}</span>${c.team&&!teamCard(c)?`<span class="ty tm">${esc(c.team)}</span>`:''}`:`<span class="ty">${esc(c.cat||c.type)}${c.team&&!teamCard(c)?' · '+esc(c.team):''}</span>`}
+    <span class="meta"><span class="rar r-${slug(rarLbl(c))}"><i></i>${esc(rarLbl(c))}</span>${c.circ?`<span class="circ">/${esc(c.circ)}</span>`:''}</span></button></div>`}
 function renderList(){
   /* inside a set, in set order: grouped by rarity, highest first, with a plain line between groups */
   const byRar=(st.set||st.q)&&st.sort==='set';

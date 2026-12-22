@@ -21,6 +21,7 @@ ICON = {
  'Headset': f'<path d="M12 38v-7a20 20 0 0 1 40 0v7M52 48c0 6-6 8-14 8" {S}/><rect x="8" y="34" width="10" height="16" rx="4" {S}/><rect x="46" y="34" width="10" height="16" rx="4" {S}/>',
  'Mousepad': f'<rect x="6" y="14" width="52" height="36" rx="4" {S}/><rect x="38" y="24" width="11" height="17" rx="5.5" {S}/><path d="M43.500 24v6" {S}/>',
  'Controller': f'<path d="M20 18h24c8 0 12 10 13 22 1 9-8 10-12 3l-3-5H22l-3 5c-4 7-13 6-12-3 1-12 5-22 13-22z" {S}/><path d="M22 24v8M18 28h8M42 26h1M46 30h1" {S}/>',
+ 'Bundle': f'<path d="M8 20l24-11 24 11v25L32 56 8 45zM8 20l24 11 24-11M32 31v25M20 14.500l24 11" {S}/>',
  'Earphones': f'<circle cx="18" cy="18" r="7" {S}/><circle cx="46" cy="18" r="7" {S}/><path d="M18 25v10c0 8 14 6 14 14v7M46 25v10c0 8-14 6-14 14" {S}/>',
  'Speaker tags': f'<circle cx="22" cy="32" r="15" {S}/><path d="M37 19a15 15 0 1 1 0 26" {S}/><circle cx="22" cy="32" r="5" {S}/>'}
 BRAND = {b['id']: b['name'] for b in D['brands']}

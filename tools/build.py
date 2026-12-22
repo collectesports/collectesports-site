@@ -27,6 +27,12 @@ for r in cards:
         count[s] = count.get(s, 0) + 1
         par = sets.get(s, {}).get('parent')
         if par: count[par] = count.get(par, 0) + 1
+import sys; sys.path.insert(0, os.path.dirname(__file__)); import og
+if os.path.isdir(os.path.join(dst, 'og')): shutil.rmtree(os.path.join(dst, 'og'))
+def share(key, title, sub, art=None, plate=None):
+    rel = f'og/{key}.jpg'
+    og.make(os.path.join(dst, rel), title, sub, os.path.join(src, 'img', 'logo.png'), art, plate)
+    return rel
 def page(path, title, desc, image=None):
     t, d = H.escape(title), H.escape(desc)
     img = SITE + '/' + (image or 'img/logo.png')
@@ -35,7 +41,9 @@ def page(path, title, desc, image=None):
             f'<meta property="og:type" content="website">\n<meta property="og:site_name" content="Collect Esports">\n'
             f'<meta property="og:title" content="{t}">\n<meta property="og:description" content="{d}">\n'
             f'<meta property="og:url" content="{url}">\n<meta property="og:image" content="{H.escape(img)}">\n'
-            f'<meta name="twitter:card" content="summary_large_image">\n')
+            f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
+            f'<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:title" content="{t}">\n'
+            f'<meta name="twitter:description" content="{d}">\n<meta name="twitter:image" content="{H.escape(img)}">\n')
     out = re.sub(r'<title>.*?</title>\n', lambda m: meta, h, count=1)
     folder = os.path.join(dst, path.strip('/'))
     os.makedirs(folder, exist_ok=True)
@@ -44,22 +52,33 @@ def page(path, title, desc, image=None):
 for d in ('sets', 'brands', 'trading-cards', 'kolex', 'search'):
     if os.path.isdir(os.path.join(dst, d)): shutil.rmtree(os.path.join(dst, d))
 urls = ['/', '/trading-cards/', '/kolex/']
+P = lambda r: os.path.join(src, r)
+mix = [P(sets[k]['box']) for k in ('owl-2020-series-2', 'kc-blue-rising', 'cs-2025-undisputed') if k in sets and sets[k].get('box')]
+kmix = [P(s['box']) for k, s in sets.items() if (s.get('brand') or 'kolex') == 'kolex' and s.get('box') and not s.get('parent')][:3]
+nsets = sum(1 for s in sets.values() if not s.get('parent'))
 home = page('/', 'Collect Esports | Esports trading card checklists',
-            'Checklists for esports trading cards from Kolex, Upper Deck Esports, Riot Games, Glorious Soul, Gentle M8s, Karmine Corp and more, with card pictures, rarities and circulation.')
+            'Checklists for esports trading cards from Kolex, Upper Deck Esports, Riot Games, Glorious Soul, Gentle M8s, Karmine Corp and more, with card pictures, rarities and circulation.',
+            share('home', 'Esports trading card checklists', f'{len(cards):,} cards  ·  {nsets} sets', mix))
 open(os.path.join(dst, 'index.html'), 'w', encoding='utf-8').write(home)
 open(os.path.join(dst, '404.html'), 'w', encoding='utf-8').write(home)
-page('/trading-cards/', 'Trading cards | Collect Esports', 'Every esports trading card brand and set on Collect Esports, from card publishers to esports organisations.')
-page('/kolex/', 'Kolex set lists | Collect Esports', 'Every Kolex esports trading card set, with full checklists, card pictures, rarities and circulation.')
-page('/search/', 'Search all cards | Collect Esports', 'Search every esports trading card by player, team, card category or rarity.')
+page('/trading-cards/', 'Trading cards | Collect Esports', 'Every esports trading card brand and set on Collect Esports, from card publishers to esports organisations.', share('trading-cards', 'Trading cards', 'Every esports card brand and set, with full checklists', mix))
+page('/kolex/', 'Kolex set lists | Collect Esports', 'Every Kolex esports trading card set, with full checklists, card pictures, rarities and circulation.', share('kolex', 'Kolex set lists', 'Full checklists with pictures, rarities and circulation', kmix))
+page('/search/', 'Search all cards | Collect Esports', 'Search every esports trading card by player, team, card category or rarity.', share('search', 'Search every card', 'By player, team, card category or rarity', mix))
 for bid, name in brands.items():
     if bid == 'kolex': continue
-    page(f'/brands/{bid}/', f'{name} trading cards | Collect Esports', f'{name} esports trading card sets and products, with checklists and card pictures.')
+    bm = re.search(r"\{id:'" + re.escape(bid) + r"'[^}]*\}", h).group(0)
+    lg = re.search(r"logo:'([^']+)'", bm); bgc = re.search(r"bg:'([^']+)'", bm)
+    nb = sum(1 for s in sets.values() if s.get('brand') == bid and not s.get('parent'))
+    kind = 'Card publisher' if "g:'p'" in bm else 'Esports organisation'
+    page(f'/brands/{bid}/', f'{name} trading cards | Collect Esports', f'{name} esports trading card sets and products, with checklists and card pictures.',
+         share('brand-' + bid, name, f'{kind}  ·  {nb} set' + ('' if nb == 1 else 's'), None, (P(lg.group(1)), bgc.group(1) if bgc else '#111') if lg else None))
     urls.append(f'/brands/{bid}/')
 for sid, s in sets.items():
     bn = brands.get(s.get('brand') or 'kolex', 'Kolex')
     n = count.get(sid, 0)
     desc = (f'Full {bn} {s["name"]} checklist: {n:,} cards with pictures, rarities' + (' and circulation.' if bn == 'Kolex' else ' and teams.')) if n else f'{bn} {s["name"]}: checklist coming soon.'
-    page(f'/sets/{sid}/', f'{s["name"]} checklist | {bn} | Collect Esports', desc, s.get('box'))
+    sub = '  ·  '.join(x for x in (bn, str(s['year']) if s.get('year') else '', f'{n:,} cards' if n else 'Checklist coming soon') if x)
+    page(f'/sets/{sid}/', f'{s["name"]} checklist | {bn} | Collect Esports', desc, share('set-' + sid, s['name'], sub, P(s['box']) if s.get('box') else None))
     if not s.get('parent'): urls.append(f'/sets/{sid}/')
 open(os.path.join(dst, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
 open(os.path.join(dst, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')

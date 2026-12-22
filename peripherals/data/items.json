@@ -1,5 +1,755 @@
 {
-  "section": "peripherals",
-  "title": "Peripherals",
-  "items": []
+ "section": "peripherals",
+ "title": "Peripherals",
+ "brands": [
+  {
+   "id": "razer",
+   "name": "Razer",
+   "logo": "img/razer.webp",
+   "bg": "#000"
+  },
+  {
+   "id": "steelseries",
+   "name": "SteelSeries",
+   "logo": "img/steelseries.webp",
+   "bg": "#111"
+  },
+  {
+   "id": "logitech-g",
+   "name": "Logitech G",
+   "logo": "img/logitech-g.webp",
+   "bg": "#000"
+  },
+  {
+   "id": "astro",
+   "name": "Astro",
+   "logo": "img/astro.webp",
+   "bg": "#fff"
+  },
+  {
+   "id": "zowie",
+   "name": "ZOWIE",
+   "logo": "img/zowie.webp",
+   "bg": "#000"
+  },
+  {
+   "id": "pulsar",
+   "name": "Pulsar",
+   "logo": "img/pulsar.webp",
+   "bg": "#fff"
+  }
+ ],
+ "people": [
+  {
+   "id": "zywoo",
+   "name": "ZywOo",
+   "kind": "Player",
+   "sub": "Counter-Strike · Team Vitality",
+   "logo": "img/zywoo.webp",
+   "bg": "#1b1b1b"
+  },
+  {
+   "id": "faker",
+   "name": "Faker",
+   "kind": "Player",
+   "sub": "League of Legends · T1",
+   "logo": "img/faker.webp",
+   "bg": "#0b0506"
+  },
+  {
+   "id": "niko",
+   "name": "NiKo",
+   "kind": "Player",
+   "sub": "Counter-Strike · Team Falcons",
+   "logo": "img/niko.webp",
+   "bg": "#0c2a0c"
+  },
+  {
+   "id": "t1",
+   "name": "T1",
+   "kind": "Team",
+   "sub": "Esports team · South Korea",
+   "logo": "img/t1.webp",
+   "bg": "#fff"
+  }
+ ],
+ "items": [
+  {
+   "id": "razer-viper-v4-pro-faker",
+   "brand": "razer",
+   "person": [
+    "faker"
+   ],
+   "group": "Faker",
+   "type": "Mouse",
+   "name": "Viper V4 Pro Faker Edition",
+   "date": "9 Dec 2026",
+   "sort": "2026-12-09",
+   "price": "$179.99",
+   "run": "",
+   "note": "White with gold accents, for his six Worlds titles.",
+   "img": "img/razer-viper-v4-pro-faker.webp",
+   "src": "https://dotesports.com/league-of-legends/news/razer-faker-collection-viper-v4-pro-gigantus-v2-pro"
+  },
+  {
+   "id": "razer-gigantus-v2-pro-faker",
+   "brand": "razer",
+   "person": [
+    "faker"
+   ],
+   "group": "Faker",
+   "type": "Mousepad",
+   "name": "Gigantus V2 Pro Faker Edition",
+   "date": "9 Dec 2026",
+   "sort": "2026-12-09",
+   "price": "$69.99",
+   "run": "",
+   "note": "Gold surface with a large white Demon King face.",
+   "img": "img/razer-gigantus-v2-pro-faker.webp",
+   "src": "https://dotesports.com/league-of-legends/news/razer-faker-collection-viper-v4-pro-gigantus-v2-pro"
+  },
+  {
+   "id": "razer-gigantus-v2-faker",
+   "brand": "razer",
+   "person": [
+    "faker"
+   ],
+   "group": "Faker",
+   "type": "Mousepad",
+   "name": "Gigantus V2 Faker Edition",
+   "date": "Oct 2025",
+   "sort": "2025-10",
+   "price": "",
+   "run": "",
+   "note": "",
+   "img": "img/razer-gigantus-v2-faker.webp",
+   "src": "https://dotesports.com/league-of-legends/news/razer-faker-collection-viper-v4-pro-gigantus-v2-pro"
+  },
+  {
+   "id": "razer-viper-v3-pro-faker",
+   "brand": "razer",
+   "person": [
+    "faker"
+   ],
+   "group": "Faker",
+   "type": "Mouse",
+   "name": "Viper V3 Pro Faker Edition",
+   "date": "Feb 2025",
+   "sort": "2025-02",
+   "price": "$179.99",
+   "run": "",
+   "note": "Red, with Faker’s demon design in black. The first 500 buyers on Razer’s site could get a limited mousepad.",
+   "img": "img/razer-viper-v3-pro-faker.webp",
+   "src": "https://www.gamesradar.com/hardware/gaming-mice/razer-has-teamed-up-with-faker-for-its-latest-viper-v3-pro-special-edition"
+  },
+  {
+   "id": "razer-deathadder-v3-pro-faker",
+   "brand": "razer",
+   "person": [
+    "faker"
+   ],
+   "group": "Faker",
+   "type": "Mouse",
+   "name": "DeathAdder V3 Pro Faker Edition",
+   "date": "21 Feb 2023",
+   "sort": "2023-02-21",
+   "price": "$169.99 / €189.99",
+   "run": "",
+   "note": "Red and black, with Faker’s demon design.",
+   "img": "img/razer-deathadder-v3-pro-faker.webp",
+   "src": "https://press.razer.com/?p=4576"
+  },
+  {
+   "id": "razer-deathadder-v4-pro-niko",
+   "brand": "razer",
+   "person": [
+    "niko"
+   ],
+   "group": "NiKo",
+   "type": "Mouse",
+   "name": "DeathAdder V4 Pro NiKo Edition",
+   "date": "Feb 2026",
+   "sort": "2026-02",
+   "price": "$189.99 / €199.99",
+   "run": "",
+   "note": "Flame design with NiKo’s signature, loaded with his own settings.",
+   "img": "img/razer-deathadder-v4-pro-niko.webp",
+   "src": "https://www.kitguru.net/peripherals/keyboards/joao-silva/razer-debuts-new-peripheral-collection-in-collaboration-with-legendary-counter-strike-pro/"
+  },
+  {
+   "id": "razer-huntsman-v3-pro-tkl-niko",
+   "brand": "razer",
+   "person": [
+    "niko"
+   ],
+   "group": "NiKo",
+   "type": "Keyboard",
+   "name": "Huntsman V3 Pro TKL 8KHz NiKo Edition",
+   "date": "Feb 2026",
+   "sort": "2026-02",
+   "price": "$249.99 / €269.99",
+   "run": "",
+   "note": "",
+   "img": "img/razer-huntsman-v3-pro-tkl-niko.webp",
+   "src": "https://www.kitguru.net/peripherals/keyboards/joao-silva/razer-debuts-new-peripheral-collection-in-collaboration-with-legendary-counter-strike-pro/",
+   "photo": true
+  },
+  {
+   "id": "razer-blackshark-v3-pro-niko",
+   "brand": "razer",
+   "person": [
+    "niko"
+   ],
+   "group": "NiKo",
+   "type": "Headset",
+   "name": "BlackShark V3 Pro NiKo Edition",
+   "date": "Feb 2026",
+   "sort": "2026-02",
+   "price": "$269.99 / €279.99",
+   "run": "",
+   "note": "",
+   "img": "img/razer-blackshark-v3-pro-niko.webp",
+   "src": "https://www.kitguru.net/peripherals/keyboards/joao-silva/razer-debuts-new-peripheral-collection-in-collaboration-with-legendary-counter-strike-pro/",
+   "photo": true
+  },
+  {
+   "id": "razer-gigantus-v2-pro-niko",
+   "brand": "razer",
+   "person": [
+    "niko"
+   ],
+   "group": "NiKo",
+   "type": "Mousepad",
+   "name": "Gigantus V2 Pro NiKo Edition",
+   "date": "Feb 2026",
+   "sort": "2026-02",
+   "price": "$69.99 / €79.99",
+   "run": "",
+   "note": "Flame design, with a surface speed chosen by NiKo.",
+   "img": "img/razer-gigantus-v2-pro-niko.webp",
+   "src": "https://www.kitguru.net/peripherals/keyboards/joao-silva/razer-debuts-new-peripheral-collection-in-collaboration-with-legendary-counter-strike-pro/"
+  },
+  {
+   "id": "razer-viper-v3-pro-sentinels",
+   "brand": "razer",
+   "person": [],
+   "group": "Sentinels",
+   "type": "Mouse",
+   "name": "Viper V3 Pro Sentinels Edition",
+   "date": "Nov 2024",
+   "sort": "2024-11",
+   "price": "£179.99",
+   "run": "",
+   "note": "Metallic red with the Sentinels logo.",
+   "img": "img/razer-viper-v3-pro-sentinels.webp",
+   "src": "https://esportsinsider.com/2024/11/sentinels-razer-viper-mouse"
+  },
+  {
+   "id": "zowie-ec2-tyloo",
+   "brand": "zowie",
+   "person": [],
+   "group": "TYLOO",
+   "type": "Mouse",
+   "name": "EC2 TYLOO Edition",
+   "date": "",
+   "sort": "",
+   "price": "",
+   "run": "",
+   "note": "Matte red with white details, in a red box.",
+   "img": "img/zowie-ec2-tyloo.webp",
+   "src": "https://prosettings.net/reviews/zowie-ec2-tyloo/"
+  },
+  {
+   "id": "zowie-g-sr-se-hltv",
+   "brand": "zowie",
+   "person": [],
+   "group": "HLTV",
+   "type": "Mousepad",
+   "name": "G-SR-SE HLTV Edition",
+   "date": "10 Nov 2016",
+   "sort": "2016-11-10",
+   "price": "€34.99",
+   "run": "",
+   "note": "3.5 mm thick.",
+   "img": "img/zowie-g-sr-se-hltv.webp",
+   "src": "https://www.vortez.net/news_story/zowie_releases_g_sr_se_hltv_special_edition_mouse_pad.html"
+  },
+  {
+   "id": "pulsar-zywoo-gen3-black",
+   "brand": "pulsar",
+   "person": [
+    "zywoo"
+   ],
+   "group": "ZywOo",
+   "type": "Mouse",
+   "name": "The Chosen Mouse Gen 3 Black",
+   "date": "Nov 2026",
+   "sort": "2026-11-11",
+   "price": "€149.99",
+   "run": "",
+   "note": "Two sizes: Mini and Medium.",
+   "img": "img/pulsar-zywoo-gen3-black.webp",
+   "src": "https://eu.pulsar.gg/products/zywoo-the-chosen-mouse-gen-4"
+  },
+  {
+   "id": "pulsar-zywoo-gen3-yellow",
+   "brand": "pulsar",
+   "person": [
+    "zywoo"
+   ],
+   "group": "ZywOo",
+   "type": "Mouse",
+   "name": "The Chosen Mouse Gen 3 Yellow",
+   "date": "Oct 2026",
+   "sort": "2026-10-28",
+   "price": "€159.99",
+   "run": "",
+   "note": "Two sizes: Mini and Medium.",
+   "img": "img/pulsar-zywoo-gen3-yellow.webp",
+   "src": "https://eu.pulsar.gg/products/zywoo-the-chosen-mouse-gen-3"
+  },
+  {
+   "id": "pulsar-zywoo-gen2-black",
+   "brand": "pulsar",
+   "person": [
+    "zywoo"
+   ],
+   "group": "ZywOo",
+   "type": "Mouse",
+   "name": "The Chosen Mouse Gen 2 Black",
+   "date": "May 2026",
+   "sort": "2026-05-07",
+   "price": "€149.99",
+   "run": "",
+   "note": "Two sizes: Mini and Medium.",
+   "img": "img/pulsar-zywoo-gen2-black.webp",
+   "src": "https://eu.pulsar.gg/products/zywoo-the-chosen-mouse-gen-2-medium-1"
+  },
+  {
+   "id": "pulsar-zywoo-gen2-pink",
+   "brand": "pulsar",
+   "person": [
+    "zywoo"
+   ],
+   "group": "ZywOo",
+   "type": "Mouse",
+   "name": "The Chosen Mouse Gen 2 Limited Edition Pink",
+   "date": "Mar 2026",
+   "sort": "2026-03-03",
+   "price": "$139.95 / €159.99",
+   "run": "5,000 made",
+   "note": "Two sizes: Mini and Medium. The 5,000 covers both.",
+   "img": "img/pulsar-zywoo-gen2-pink.webp",
+   "src": "https://www.pulsar.gg/blogs/news/zywoo-gen2-pink"
+  },
+  {
+   "id": "pulsar-zywoo-black",
+   "brand": "pulsar",
+   "person": [
+    "zywoo"
+   ],
+   "group": "ZywOo",
+   "type": "Mouse",
+   "name": "The Chosen Mouse Black",
+   "date": "Jun 2025",
+   "sort": "2025-06-11b",
+   "price": "€149.99",
+   "run": "",
+   "note": "Two sizes: Mini and Medium.",
+   "img": "img/pulsar-zywoo-black.webp",
+   "src": "https://eu.pulsar.gg/products/zywoo-the-chosen-mouse-medium"
+  },
+  {
+   "id": "pulsar-zywoo-white",
+   "brand": "pulsar",
+   "person": [
+    "zywoo"
+   ],
+   "group": "ZywOo",
+   "type": "Mouse",
+   "name": "The Chosen Mouse White",
+   "date": "Jun 2025",
+   "sort": "2025-06-11a",
+   "price": "€149.99",
+   "run": "",
+   "note": "Two sizes: Mini and Medium.",
+   "img": "img/pulsar-zywoo-white.webp",
+   "src": "https://eu.pulsar.gg/products/zywoo-the-chosen-mouse-medium"
+  },
+  {
+   "id": "pulsar-t1-x2-crazylight-red",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mouse",
+   "name": "X2 CrazyLight T1 Edition Red",
+   "date": "Jun 2025",
+   "sort": "2025-06-25b",
+   "price": "€159.99",
+   "run": "",
+   "note": "Medium size.",
+   "img": "img/pulsar-t1-x2-crazylight-red.webp",
+   "src": "https://eu.pulsar.gg/products/t1-edition-x2-crazylight-gaming-mouse-1"
+  },
+  {
+   "id": "pulsar-t1-x2-crazylight-black",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mouse",
+   "name": "X2 CrazyLight T1 Edition Black",
+   "date": "Jun 2025",
+   "sort": "2025-06-25a",
+   "price": "€159.99",
+   "run": "",
+   "note": "Mini size.",
+   "img": "img/pulsar-t1-x2-crazylight-black.webp",
+   "src": "https://eu.pulsar.gg/products/t1-edition-x2-crazylight-gaming-mouse"
+  },
+  {
+   "id": "pulsar-t1-x2-v3",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mouse",
+   "name": "X2 v3 T1 Edition",
+   "date": "May 2025",
+   "sort": "2025-05-12b",
+   "price": "€119.99",
+   "run": "",
+   "note": "Two sizes: Mini and Medium.",
+   "img": "img/pulsar-t1-x2-v3.webp",
+   "src": "https://eu.pulsar.gg/products/t1-edition-x2-v3-gaming-mouse"
+  },
+  {
+   "id": "pulsar-t1-xlite-v4",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mouse",
+   "name": "Xlite v4 T1 Edition",
+   "date": "May 2025",
+   "sort": "2025-05-12a",
+   "price": "€119.99",
+   "run": "",
+   "note": "Mini size.",
+   "img": "img/pulsar-t1-xlite-v4.webp",
+   "src": "https://eu.pulsar.gg/products/t1-edition-xlite-v4-mini-gaming-mouse"
+  },
+  {
+   "id": "pulsar-t1-saturn-pro",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "eS Saturn Pro T1 Edition",
+   "date": "Nov 2026",
+   "sort": "2026-11-06",
+   "price": "€59.99 to €64.99",
+   "run": "",
+   "note": "Soft mousepad in XL and XL SQ.",
+   "img": "img/pulsar-t1-saturn-pro.webp",
+   "src": "https://eu.pulsar.gg/products/t1-editiones-saturn-pro-gaming-mousepad"
+  },
+  {
+   "id": "pulsar-t1-superglide3-by-bbkei",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "Superglide3 T1 Edition by BBKei",
+   "date": "Oct 2026",
+   "sort": "2026-10-23",
+   "price": "€59.90 to €119.90",
+   "run": "",
+   "note": "Glass mousepad in M, L and XL.",
+   "img": "img/pulsar-t1-superglide3-by-bbkei.webp",
+   "src": "https://eu.pulsar.gg/products/superglide3-glass-mouse-pad-t1-edition-by-bbkei"
+  },
+  {
+   "id": "pulsar-t1-superglide3-signature-gold",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "Superglide3 T1 Edition Signature Gold",
+   "date": "Oct 2026",
+   "sort": "2026-10-21h",
+   "price": "€59.90 to €119.90",
+   "run": "",
+   "note": "Glass mousepad in M, L and XL.",
+   "img": "img/pulsar-t1-superglide3-signature-gold.webp",
+   "src": "https://eu.pulsar.gg/products/superglide3-glass-mouse-pad-t1-edition-signature-gold"
+  },
+  {
+   "id": "pulsar-t1-superglide3-six-stars",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "Superglide3 T1 Edition Six Stars",
+   "date": "Oct 2026",
+   "sort": "2026-10-21g",
+   "price": "€59.90 to €119.90",
+   "run": "",
+   "note": "Glass mousepad in M, L and XL.",
+   "img": "img/pulsar-t1-superglide3-six-stars.webp",
+   "src": "https://eu.pulsar.gg/products/superglide3-glass-mouse-pad-t1-edition-six-stars"
+  },
+  {
+   "id": "pulsar-t1-superglide3-golden-ascent",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "Superglide3 T1 Edition Golden Ascent",
+   "date": "Oct 2026",
+   "sort": "2026-10-21f",
+   "price": "€59.90 to €119.90",
+   "run": "",
+   "note": "Glass mousepad in M, L and XL.",
+   "img": "img/pulsar-t1-superglide3-golden-ascent.webp",
+   "src": "https://eu.pulsar.gg/products/superglide3-glass-mouse-pad-t1-edition-golden-ascent"
+  },
+  {
+   "id": "pulsar-t1-superglide3-gold-dynasty",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "Superglide3 T1 Edition Gold Dynasty",
+   "date": "Oct 2026",
+   "sort": "2026-10-21e",
+   "price": "€59.90 to €119.90",
+   "run": "",
+   "note": "Glass mousepad in M, L and XL.",
+   "img": "img/pulsar-t1-superglide3-gold-dynasty.webp",
+   "src": "https://eu.pulsar.gg/products/superglide3-glass-mouse-pad-t1-edition-gold-dynasty"
+  },
+  {
+   "id": "pulsar-t1-superglide3-the-throne",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "Superglide3 T1 Edition The Throne",
+   "date": "Oct 2026",
+   "sort": "2026-10-21d",
+   "price": "€59.90 to €119.90",
+   "run": "",
+   "note": "Glass mousepad in M, L and XL.",
+   "img": "img/pulsar-t1-superglide3-the-throne.webp",
+   "src": "https://eu.pulsar.gg/products/superglide3-glass-mouse-pad-t1-edition-the-throne"
+  },
+  {
+   "id": "pulsar-t1-superglide3-pixel-universe",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "Superglide3 T1 Edition Pixel Universe",
+   "date": "Oct 2026",
+   "sort": "2026-10-21c",
+   "price": "€59.90 to €119.90",
+   "run": "",
+   "note": "Glass mousepad in M, L and XL.",
+   "img": "img/pulsar-t1-superglide3-pixel-universe.webp",
+   "src": "https://eu.pulsar.gg/products/superglide3-glass-mouse-pad-t1-edition-pixel-universe"
+  },
+  {
+   "id": "pulsar-t1-superglide3-forest-of-dreams",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "Superglide3 T1 Edition Forest of Dreams",
+   "date": "Oct 2026",
+   "sort": "2026-10-21b",
+   "price": "€59.90 to €119.90",
+   "run": "",
+   "note": "Glass mousepad in M, L and XL.",
+   "img": "img/pulsar-t1-superglide3-forest-of-dreams.webp",
+   "src": "https://eu.pulsar.gg/products/superglide3-glass-mouse-pad-t1-edition-forest-of-dreams"
+  },
+  {
+   "id": "pulsar-t1-superglide3-in-the-game-faker",
+   "brand": "pulsar",
+   "person": [
+    "t1",
+    "faker"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "Superglide3 T1 Edition In the Game Faker",
+   "date": "Sep 2026",
+   "sort": "2026-09-10i",
+   "price": "€59.90 to €119.90",
+   "run": "",
+   "note": "Glass mousepad in M, L and XL.",
+   "img": "img/pulsar-t1-superglide3-in-the-game-faker.webp",
+   "src": "https://eu.pulsar.gg/products/superglide3-glass-mouse-pad-t1-edition-in-the-game-faker"
+  },
+  {
+   "id": "pulsar-t1-superglide3-in-the-game-doran",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "Superglide3 T1 Edition In the Game Doran",
+   "date": "Sep 2026",
+   "sort": "2026-09-10h",
+   "price": "€59.90 to €119.90",
+   "run": "",
+   "note": "Glass mousepad in M, L and XL.",
+   "img": "img/pulsar-t1-superglide3-in-the-game-doran.webp",
+   "src": "https://eu.pulsar.gg/products/superglide3-glass-mouse-pad-t1-edition-in-the-game-doran"
+  },
+  {
+   "id": "pulsar-t1-superglide3-in-the-game-oner",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "Superglide3 T1 Edition In the Game Oner",
+   "date": "Sep 2026",
+   "sort": "2026-09-10g",
+   "price": "€59.90 to €119.90",
+   "run": "",
+   "note": "Glass mousepad in M, L and XL.",
+   "img": "img/pulsar-t1-superglide3-in-the-game-oner.webp",
+   "src": "https://eu.pulsar.gg/products/superglide3-glass-mouse-pad-t1-edition-in-the-game-oner"
+  },
+  {
+   "id": "pulsar-t1-superglide3-in-the-game-peyz",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "Superglide3 T1 Edition In the Game Peyz",
+   "date": "Sep 2026",
+   "sort": "2026-09-10f",
+   "price": "€59.90 to €119.90",
+   "run": "",
+   "note": "Glass mousepad in M, L and XL.",
+   "img": "img/pulsar-t1-superglide3-in-the-game-peyz.webp",
+   "src": "https://eu.pulsar.gg/products/superglide3-glass-mouse-pad-t1-edition-in-the-game-peyz"
+  },
+  {
+   "id": "pulsar-t1-superglide3-in-the-game-keria",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "Superglide3 T1 Edition In the Game Keria",
+   "date": "Sep 2026",
+   "sort": "2026-09-10e",
+   "price": "€59.90 to €119.90",
+   "run": "",
+   "note": "Glass mousepad in M, L and XL.",
+   "img": "img/pulsar-t1-superglide3-in-the-game-keria.webp",
+   "src": "https://eu.pulsar.gg/products/superglide3-glass-mouse-pad-t1-edition-in-the-game-keria"
+  },
+  {
+   "id": "pulsar-t1-superglide3-limitless",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "Superglide3 T1 Edition Limitless",
+   "date": "Sep 2026",
+   "sort": "2026-09-10d",
+   "price": "€59.90 to €119.90",
+   "run": "",
+   "note": "Glass mousepad in M, L and XL.",
+   "img": "img/pulsar-t1-superglide3-limitless.webp",
+   "src": "https://eu.pulsar.gg/products/superglide3-glass-mouse-pad-t1-edition-limitless"
+  },
+  {
+   "id": "pulsar-t1-superglide3-signature-red",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "Superglide3 T1 Edition Signature Red",
+   "date": "Sep 2026",
+   "sort": "2026-09-10c",
+   "price": "€59.90 to €119.90",
+   "run": "",
+   "note": "Glass mousepad in M, L and XL.",
+   "img": "img/pulsar-t1-superglide3-signature-red.webp",
+   "src": "https://eu.pulsar.gg/products/superglide3-glass-mouse-pad-t1-edition-signature-red"
+  },
+  {
+   "id": "pulsar-t1-superglide3-golden-hour",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "Superglide3 T1 Edition Golden Hour",
+   "date": "Sep 2026",
+   "sort": "2026-09-10b",
+   "price": "€59.90 to €119.90",
+   "run": "",
+   "note": "Glass mousepad in M, L and XL.",
+   "img": "img/pulsar-t1-superglide3-golden-hour.webp",
+   "src": "https://eu.pulsar.gg/products/superglide3-glass-mouse-pad-t1-edition-golden-hour"
+  },
+  {
+   "id": "pulsar-t1-superglide3-under-the-stars",
+   "brand": "pulsar",
+   "person": [
+    "t1"
+   ],
+   "group": "T1",
+   "type": "Mousepad",
+   "name": "Superglide3 T1 Edition Under the Stars",
+   "date": "Sep 2026",
+   "sort": "2026-09-10a",
+   "price": "€59.90 to €119.90",
+   "run": "",
+   "note": "Glass mousepad in M, L and XL.",
+   "img": "img/pulsar-t1-superglide3-under-the-stars.webp",
+   "src": "https://eu.pulsar.gg/products/superglide3-glass-mouse-pad-t1-edition-under-the-stars"
+  }
+ ]
 }

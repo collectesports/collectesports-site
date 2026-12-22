@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Peripherals | Collect Esports</title>
-<meta name="description" content="Esports mice, keyboards, headsets and other gear used by pros and teams. This section is on its way.">
+<meta name="claude:search" content="Collect Esports peripherals: esports mice, keyboards, headsets and mousepads released with teams, players and games, sorted by brand and by player. Each page lists releases with date, launch price and edition size. Dark styling with gold accents, like a collector database.">
+<meta name="description" content="Esports mice, keyboards, headsets and mousepads made with teams, players and games. Pick a brand or a player to see their releases.">
 <link rel="canonical" href="https://collectesports.com/peripherals/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Collect Esports">
 <meta property="og:title" content="Peripherals | Collect Esports">
-<meta property="og:description" content="Esports mice, keyboards, headsets and other gear used by pros and teams. This section is on its way.">
+<meta property="og:description" content="Esports mice, keyboards, headsets and mousepads made with teams, players and games. Pick a brand or a player to see their releases.">
 <meta property="og:url" content="https://collectesports.com/peripherals/">
 <meta property="og:image" content="https://collectesports.com/peripherals/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Peripherals | Collect Esports">
-<meta name="twitter:description" content="Esports mice, keyboards, headsets and other gear used by pros and teams. This section is on its way.">
+<meta name="twitter:description" content="Esports mice, keyboards, headsets and mousepads made with teams, players and games. Pick a brand or a player to see their releases.">
 <meta name="twitter:image" content="https://collectesports.com/peripherals/share.jpg">
 <link rel="icon" href="/img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,20 +48,50 @@ a{color:inherit}
 .crumbs a{color:var(--gold);text-decoration:none}
 .hub{position:relative;overflow:hidden;background:linear-gradient(#f5b21a0b 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#f5b21a0b 1px,transparent 1px) 0 0/40px 40px,radial-gradient(75% 90% at 50% 0%,#1b160b 0,#0e0d0b 55%,#060606 100%);border-bottom:1px solid var(--line)}
 .hub::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 62%,#f5b21a10 62% 66%,transparent 66% 69%,#f5b21a1a 69% 70.5%,transparent 70.5%);pointer-events:none}
-.soonw{position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(36px,6vw,72px)}
-.plate{aspect-ratio:4/3;display:grid;place-items:center;border:1px solid var(--line);background:radial-gradient(70% 70% at 50% 40%,#2a210d,#0f0e0c);color:var(--gold)}
-.plate svg{width:38%;height:auto;filter:drop-shadow(0 0 18px rgb(245 178 26/.35))}
-.eyebrow{color:var(--gold);font-weight:700;letter-spacing:4px;text-transform:uppercase;font-size:14px;margin:0 0 6px}
-.soonw h1{font-size:clamp(44px,7vw,84px);letter-spacing:3px}
-.soonw p.txt{color:#d9d1c1;max-width:60ch;margin:12px 0 22px;font-size:18px}
 .back{display:inline-flex;align-items:center;gap:6px;color:var(--gold);text-decoration:none;font-weight:700;letter-spacing:2px}
-@media(max-width:640px){.soonw{grid-template-columns:1fr}.plate{max-width:240px}}
 footer{padding-block:0 48px;color:var(--mute);font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
 footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-right:auto}
 footer .links a{color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:1px}
 .ticker{background:var(--gold);color:var(--goldink);font:400 clamp(18px,2.4vw,26px)/1 Anton,Impact,sans-serif;letter-spacing:2px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:center;padding:14px 16px;margin-bottom:32px}
 .ticker i{width:10px;height:10px;background:var(--goldink);transform:rotate(45deg)}
+.hub .wrap{position:relative;padding-block:clamp(28px,5vw,60px) clamp(36px,5vw,64px)}
+.hub h1{font-size:clamp(44px,7vw,84px);letter-spacing:3px}
+.hub h1+p{color:#d9d1c1;max-width:60ch;margin:12px 0 32px;font-size:18px}
+*{min-width:0}[hidden]{display:none!important}:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.bgrp+.bgrp{margin-top:44px}.bgd{color:var(--mute);margin:-6px 0 16px;font-size:16px}
+.yrh{display:flex;align-items:center;gap:14px;margin:0 0 14px;font-size:clamp(26px,3vw,34px);letter-spacing:1.5px;color:var(--gold)}
+.yrh::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--gold),transparent)}
+.yrh small{order:2;font:700 14px/1 Rajdhani,sans-serif;letter-spacing:2px;color:var(--mute);text-transform:none}
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:16px}
+@media(max-width:480px){.brands{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.bt,.it{position:relative;display:flex;flex-direction:column;color:var(--ink);background:linear-gradient(180deg,#171511,#0f0e0c);border:1px solid var(--line);border-radius:2px}
+.bt{text-decoration:none;padding:10px 10px 14px}
+.bt:hover{border-color:var(--gold)}.bt:hover h3{color:var(--gold2)}
+.bt::after{content:"";position:absolute;right:-1px;bottom:-1px;width:22px;height:22px;border:0 solid var(--gold);border-right-width:3px;border-bottom-width:3px;opacity:0}.bt:hover::after{opacity:1}
+.bt h3{font-size:24px;letter-spacing:1.5px;margin-top:12px}.bt small{color:var(--mute);font-weight:600;font-size:15px}
+.bt{position:relative}.stk{position:absolute;top:4px;right:4px;z-index:1;padding:7px 8px 6px;background:var(--gold);color:#0b0a08;font:400 13px/1.15 Anton,Impact,sans-serif;letter-spacing:.8px;text-transform:uppercase;text-align:center;transform:rotate(6deg);border-radius:2px;box-shadow:0 3px 8px rgb(0 0 0/.45)}
+.plate{aspect-ratio:1;display:grid;place-items:center;overflow:hidden;background:var(--pb,#1f1c16)}
+.plate img{display:block;width:100%;height:100%;object-fit:cover}
+.plate.fit img{width:76%;height:76%;object-fit:contain}
+.plate.ph{border:2px dashed #3a3120;background:#141210;text-align:center;container-type:inline-size}
+.plate b{font:400 min(44px,19cqw)/1 Anton,Impact,sans-serif;letter-spacing:2px;color:var(--ink)}.plate b.lg{font-size:min(34px,14cqw)}
+.plate.ph small{display:block;font:700 12px/1 Rajdhani,sans-serif;letter-spacing:1.5px;color:var(--mute);margin-top:8px}
+.bpage{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:28px;align-items:center;padding-block:20px 44px}
+.bpage h1{font-size:clamp(40px,6vw,68px);letter-spacing:2px}.bpage p{color:var(--mute);font-size:18px;margin:10px 0 16px}
+@media(max-width:600px){.bpage{grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:16px}.bpage .plate small{display:none}}
+.sets{padding-bottom:64px}.yr+.yr{margin-top:40px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:18px}
+.pic{height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--gold);background:radial-gradient(70% 70% at 50% 45%,#2a210d,#0f0e0c);border-bottom:1px solid var(--line)}
+.pic.has{height:230px;background:radial-gradient(75% 75% at 50% 48%,#b39a5c 0,#6d5a2c 48%,#1d170b 100%)}
+.pic img{filter:drop-shadow(0 10px 14px rgb(0 0 0/.45));width:100%;height:100%;object-fit:contain;padding:16px}.pic svg{width:92px;height:92px;opacity:.85}
+.pic.photo img{object-fit:cover;padding:0;filter:none}
+.pic small{font:700 13px/1 Rajdhani,sans-serif;letter-spacing:.5px;color:var(--mute)}
+.tx{display:flex;flex-direction:column;flex:1;padding:14px 16px 16px}
+.ty{color:var(--gold);font-weight:700;font-size:15px;line-height:1.2;margin:0 0 5px}.it h3{font-size:22px;line-height:1.12;letter-spacing:.8px}
+.no{color:#d9d1c1;font-size:16px;line-height:1.35;margin:8px 0 0}
+.it dl{margin:auto 0 0;padding-top:14px}.it dl div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:6px 0}
+.it dt{white-space:nowrap;color:var(--mute);font-weight:600;font-size:15px}.it dd{margin:0;font-weight:700;font-size:16px;text-align:right}
 </style>
 </head>
 <body>
@@ -70,18 +101,7 @@ footer .links a{color:var(--ink);text-decoration:none;font-weight:700;letter-spa
     <nav><a href="/">Home</a><a href="/trading-cards/">Trading cards</a><a href="/peripherals/" aria-current="page">Peripherals</a><a href="/jerseys/">Jerseys</a><a href="/coins/">Coins</a></nav>
   </div>
 </header>
-<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span>Peripherals</span></nav></div>
-<main class="hub">
-  <div class="wrap soonw">
-    <span class="plate"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="44" rx="12" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M32 8v14M20 24h24" stroke="currentColor" stroke-width="3.5"/><rect x="29.5" y="13" width="5" height="7" rx="2.5" fill="currentColor"/></svg></span>
-    <div>
-      <p class="eyebrow">Coming soon</p>
-      <h1>Peripherals</h1>
-      <p class="txt">Esports mice, keyboards, headsets and other gear used by pros and teams. This section is on its way.</p>
-      <a class="back" href="/">‹ Back to home</a>
-    </div>
-  </div>
-</main>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span aria-current="page">Peripherals</span></nav></div><main class="hub"><div class="wrap"><h1>Peripherals</h1><p>Esports mice, keyboards, headsets and mousepads made with teams, players and games. Pick a brand or a player to see their releases.</p><section class="bgrp"><h2 class="yrh"><span>Brands</span><small>6</small></h2><p class="bgd">The companies that make the gear.</p><div class="brands"><a class="bt" href="/peripherals/razer/"><span class="plate fit" style="--pb:#000"><img src="/peripherals/img/razer.webp" alt="Razer logo"></span><h3>Razer</h3><small>10 releases</small></a><a class="bt" href="/peripherals/steelseries/"><span class="plate fit" style="--pb:#111"><img src="/peripherals/img/steelseries.webp" alt="SteelSeries logo"></span><span class="stk">Update<br>coming<br>soon</span><h3>SteelSeries</h3></a><a class="bt" href="/peripherals/logitech-g/"><span class="plate fit" style="--pb:#000"><img src="/peripherals/img/logitech-g.webp" alt="Logitech G logo"></span><span class="stk">Update<br>coming<br>soon</span><h3>Logitech G</h3></a><a class="bt" href="/peripherals/astro/"><span class="plate fit" style="--pb:#fff"><img src="/peripherals/img/astro.webp" alt="Astro logo"></span><span class="stk">Update<br>coming<br>soon</span><h3>Astro</h3></a><a class="bt" href="/peripherals/zowie/"><span class="plate fit" style="--pb:#000"><img src="/peripherals/img/zowie.webp" alt="ZOWIE logo"></span><h3>ZOWIE</h3><small>2 releases</small></a><a class="bt" href="/peripherals/pulsar/"><span class="plate fit" style="--pb:#fff"><img src="/peripherals/img/pulsar.webp" alt="Pulsar logo"></span><h3>Pulsar</h3><small>28 releases</small></a></div></section><section class="bgrp"><h2 class="yrh"><span>Teams &amp; players</span><small>4</small></h2><p class="bgd">Teams and players who released their own collaborations.</p><div class="brands"><a class="bt" href="/peripherals/zywoo/"><span class="plate" style="--pb:#1b1b1b"><img src="/peripherals/img/zywoo.webp" alt="ZywOo"></span><h3>ZywOo</h3><small>Counter-Strike · Team Vitality</small><small>6 releases</small></a><a class="bt" href="/peripherals/faker/"><span class="plate" style="--pb:#0b0506"><img src="/peripherals/img/faker.webp" alt="Faker"></span><h3>Faker</h3><small>League of Legends · T1</small><small>6 releases</small></a><a class="bt" href="/peripherals/niko/"><span class="plate" style="--pb:#0c2a0c"><img src="/peripherals/img/niko.webp" alt="NiKo"></span><h3>NiKo</h3><small>Counter-Strike · Team Falcons</small><small>4 releases</small></a><a class="bt" href="/peripherals/t1/"><span class="plate fit" style="--pb:#fff"><img src="/peripherals/img/t1.webp" alt="T1 logo"></span><h3>T1</h3><small>Esports team · South Korea</small><small>22 releases</small></a></div></section></div></main>
 <footer>
   <div class="ticker" aria-hidden="true"><span>LEGENDS COMPETE. LEGENDS COLLECT.</span><i></i><span>COLLECTESPORTS.COM</span></div>
   <div class="wrap">

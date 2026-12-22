@@ -256,7 +256,7 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
 .shead .big b{font-size:32px}
 .tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(5,minmax(0,1fr));gap:10px;align-items:end;margin-bottom:12px}
 @media(max-width:980px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}.tools .q{grid-column:1/-1}}
-.count{color:var(--mute);margin:0 0 12px;font-size:15px}
+.count{color:var(--mute);margin:0;font-size:15px}.cbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}.pdfb{display:inline-flex;align-items:center;gap:8px;min-height:38px;color:var(--gold);border-color:rgb(245 178 26/.45)!important;font-size:14px;letter-spacing:1px;text-transform:uppercase}.pdfb:hover{background:rgb(245 178 26/.1)}.pdfb[disabled]{opacity:.6;cursor:wait}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 @media(max-width:480px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
 .tile{position:relative;display:flex;flex-direction:column;gap:2px;padding:8px 8px 10px;background:linear-gradient(180deg,#171511,#0f0e0c);border:1px solid var(--line);border-radius:2px}
@@ -299,7 +299,7 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
     <label>Team<select id="fTeam"></select></label>
     <label>Sort<select id="fSort"><option value="set">Set order</option><option value="player">Player A–Z</option><option value="team">Team A–Z</option><option value="rar">Rarity, highest first</option><option value="circ">Circulation, rarest first</option></select></label>
   </div>
-  <p class="count" id="count"></p>
+  <div class="cbar"><p class="count" id="count"></p><button class="ghost pdfb" id="pdfBtn" type="button"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3v10.6l3.3-3.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4 3.3 3.3V3h2zM5 19h14v2H5z"/></svg>Checklist PDF</button></div>
   <div class="grid" id="grid"></div>
   <button class="ghost more" id="moreBtn" hidden>Show more cards</button>
 </section>
@@ -463,6 +463,7 @@ function renderList(){
   $('lTotal').textContent=all.length.toLocaleString('en-GB');$('lTotalL').textContent=st.set?'cards in set':'cards in all Kolex sets';
   $('count').textContent=rows.length<=lim()?`${rows.length.toLocaleString('en-GB')} card${rows.length===1?'':'s'}`:`Showing ${lim().toLocaleString('en-GB')} of ${rows.length.toLocaleString('en-GB')} cards`;
   const empty=st.set&&!all.length?`<div class="empty">The checklist for this set is coming soon.</div>`:`<div class="empty">No cards match these filters.</div>`;
+  pdfGrp=byRar?{gk,gl,byYr,byRel}:null;
   if(!byRar){$('grid').innerHTML=rows.length?rows.slice(0,lim()).map(tileHTML).join(''):empty;$('moreBtn').hidden=rows.length<=lim();return}
   /* rarity groups: each divider is a button that folds its group away */
   const cnt=new Map();for(const c of rows)cnt.set(gk(c),(cnt.get(gk(c))||0)+1);
@@ -471,6 +472,69 @@ function renderList(){
     if(r!==prev){prev=r;out+=`<button class="rdiv ${byYr?'r-year':'r-'+slug(byRel?r.split('|')[1]:r)}" data-rar="${esc(r)}" aria-expanded="${!shut}"><span>${esc(gl(r))}</span><small>${cnt.get(r)}</small><i aria-hidden="true"></i></button>`}
     if(shut)continue;if(shown>=lim()){more=true;continue}out+=tileHTML(c);shown++}
   $('grid').innerHTML=rows.length?out:empty;$('moreBtn').hidden=!more}
+/* ---- checklist PDF ---- */
+let pdfGrp=null,jspdfP;
+const loadPdf=()=>jspdfP||=new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=()=>res(window.jspdf.jsPDF);s.onerror=()=>{jspdfP=null;rej(new Error('Could not load the PDF tool.'))};document.head.appendChild(s)});
+const pdfTxt=s=>String(s??'').normalize('NFC').replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').replace(/[\u2013\u2014]/g,'-').replace(/\u00B7/g,'·').replace(/[^\x00-\xFF]/g,ch=>ch.normalize('NFKD').replace(/[^\x00-\xFF]/g,'')||'?');
+const rarRGB=r=>{const e=document.createElement('span');e.className='r-'+slug(r);e.style.display='none';document.body.appendChild(e);const v=getComputedStyle(e).getPropertyValue('--rc');e.remove();const m=v.match(/#([0-9a-f]{6})/i);return m?[0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16)):[138,133,144]};
+const imgData=u=>fetch(u).then(r=>r.blob()).then(b=>new Promise(res=>{const f=new FileReader();f.onload=()=>res(f.result);f.readAsDataURL(b)})).catch(()=>null);
+async function exportPdf(){
+  const list=rows.slice();if(!list.length){alert('There are no cards to export.');return}
+  if(list.length>3000){alert(`That's ${list.length.toLocaleString('en-GB')} cards. Pick a set or narrow the search to 3,000 cards or fewer.`);return}
+  const btn=$('pdfBtn');btn.disabled=true;const lbl=btn.lastChild.textContent;btn.lastChild.textContent='Making PDF…';
+  try{
+    const JsPDF=await loadPdf(),logo=await imgData('img/logo.png');
+    const sheets=new Map(),TH={},cv=document.createElement('canvas');cv.width=120;cv.height=168;const cx=cv.getContext('2d');
+    const sheet=n=>{const k=String(n).padStart(2,'0');if(!sheets.has(k))sheets.set(k,new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src='img/s'+k+'.webp'}));return sheets.get(k)};
+    let done=0;const need=list.filter(c=>ART[c.id]);
+    for(let i=0;i<need.length;i+=40){await Promise.all(need.slice(i,i+40).map(async c=>{const [n,j]=ART[c.id],im=await sheet(n);if(!im)return;const w=im.naturalWidth/10,hh=im.naturalHeight/10;cx.fillStyle='#0a0908';cx.fillRect(0,0,120,168);cx.drawImage(im,(j%10)*w,Math.floor(j/10)*hh,w,hh,0,0,120,168);TH[c.id]=cv.toDataURL('image/jpeg',.78)}));done=Math.min(need.length,i+40);btn.lastChild.textContent=`Images ${done}/${need.length}`;await new Promise(r=>setTimeout(r))}
+    btn.lastChild.textContent='Making PDF…';
+    const doc=new JsPDF({unit:'mm',format:'a4'}),W=210,H=297,M=14,GOLD=[245,178,26],INK=[20,18,15],MUTE=[120,114,104],LINE=[226,221,211];
+    const s=st.set&&SETS[st.set],kolex=!st.set||brandOf(st.set)==='kolex';
+    const ttl0=pdfTxt(s?s.name:st.q?`Search: "${st.q}"`:'All cards');
+    const filt=[st.type&&'Category: '+st.type,st.rar&&'Rarity: '+st.rar,st.team&&'Team: '+st.team].filter(Boolean).map(pdfTxt).join('   ·   ');
+    const date=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+    const cols=[{k:'box',w:7},{k:'n',w:9,h:'#'},{k:'img',w:13},{k:'card',w:50,h:'CARD'},{k:'type',w:46,h:'TYPE'},{k:'team',w:26,h:'TEAM'},{k:'rar',w:31,h:'RARITY'}];
+    const hasCirc=list.some(c=>c.circ);if(hasCirc){cols[4].w-=4;cols[5].w-=6;cols.push({k:'circ',w:10,h:'/MINT'})}
+    let y=0,page=1;
+    const band=first=>{doc.setFillColor(10,9,8);doc.rect(0,0,W,first?34:16,'F');doc.setFillColor(...GOLD);doc.rect(0,first?34:16,W,1.2,'F');
+      const lh=first?18:9;if(logo)doc.addImage(logo,'PNG',M,first?8:3.5,lh*340/280,lh);
+      const tx=M+lh*340/280+(first?5:3);doc.setFont('helvetica','bold');doc.setTextColor(255,255,255);doc.setFontSize(first?20:11);doc.text('COLLECT',tx,first?18:8.6);
+      doc.setTextColor(...GOLD);doc.setFontSize(first?9:5.5);doc.setCharSpace(first?2.4:1.4);doc.text('ESPORTS',tx+.4,first?23.5:11.8);doc.setCharSpace(0);
+      doc.setFontSize(first?9:7);doc.setTextColor(...GOLD);doc.text('OFFICIAL CHECKLIST',W-M,first?16:8.6,{align:'right'});
+      doc.setFont('helvetica','normal');doc.setTextColor(200,195,185);doc.text(first?date:ttl0,W-M,first?21.5:11.8,{align:'right'});};
+    const head=()=>{doc.setFont('helvetica','bold');doc.setFontSize(7);doc.setTextColor(...MUTE);let x=M;for(const c of cols){if(c.h)doc.text(c.h,x+(c.k==='circ'?c.w-1:1),y,{align:c.k==='circ'?'right':'left'});x+=c.w}doc.setDrawColor(...INK);doc.setLineWidth(.4);doc.line(M,y+1.8,W-M,y+1.8);y+=6};
+    const newPage=()=>{doc.addPage();page++;band(false);y=26;head()};
+    band(true);y=48;
+    doc.setFont('helvetica','bold');doc.setTextColor(...INK);doc.setFontSize(22);const tl=doc.splitTextToSize(ttl0.toUpperCase(),W-2*M-40);doc.text(tl,M,y);y+=tl.length*8.5;
+    doc.setFont('helvetica','normal');doc.setFontSize(10);doc.setTextColor(...MUTE);
+    const sub=[s?pdfTxt(s.category+(s.year?' · '+s.year:'')):kolex&&!st.set?'Kolex':'',`${list.length.toLocaleString('en-GB')} card${list.length===1?'':'s'}`].filter(Boolean).join('   ·   ');doc.text(sub,M,y);y+=5;
+    if(filt){doc.text(filt,M,y);y+=5}
+    doc.setFontSize(8.5);doc.text('Tick each card as you collect it.',M,y);y+=4;
+    doc.setFillColor(...GOLD);doc.rect(M,y,24,1,'F');y+=8;head();
+    const RH=15.4,grp=pdfGrp,cnt=new Map();if(grp)for(const c of list){const k=grp.gk(c);cnt.set(k,(cnt.get(k)||0)+1)}
+    let prev=null,n=0,have=0;
+    const fit=(t,w)=>{t=pdfTxt(t);if(doc.getTextWidth(t)<=w)return t;while(t.length>1&&doc.getTextWidth(t+'…')>w)t=t.slice(0,-1);return t+'…'};
+    for(const c of list){
+      if(grp){const k=grp.gk(c);if(k!==prev){prev=k;if(y+RH*1.6>H-18)newPage();y+=2;const lab=pdfTxt(grp.gl(k)),rc=grp.byYr?GOLD:rarRGB(grp.byRel?k.split('|')[1]:k);
+        doc.setFillColor(...rc);doc.rect(M,y-4.2,2.2,6,'F');doc.setFillColor(246,243,236);doc.rect(M+2.2,y-4.2,W-2*M-2.2,6,'F');
+        doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(...INK);doc.text(lab.toUpperCase(),M+5,y);doc.setTextColor(...MUTE);doc.setFont('helvetica','normal');doc.text(cnt.get(k)+' cards',W-M-2,y,{align:'right'});y+=3.4}}
+      if(y+RH>H-15)newPage();
+      const top=y;y+=RH/2+1.2;n++;let x=M;const pair=rivalPair(c),name=pair||title(c),type=c.cat||c.type||'',team=c.team&&!teamCard(c)?c.team:'';
+      doc.setDrawColor(...INK);doc.setLineWidth(.3);doc.rect(x+1,y-3.1,3.6,3.6);x+=cols[0].w;
+      doc.setFont('helvetica','normal');doc.setFontSize(7.5);doc.setTextColor(...MUTE);doc.text(String(n),x+1,y);x+=cols[1].w;
+      {const iw=9.6,ih=13.44,iy=top+(RH-ih)/2;if(TH[c.id])doc.addImage(TH[c.id],'JPEG',x+.6,iy,iw,ih,c.id,'FAST');else{doc.setFillColor(240,236,228);doc.roundedRect(x+.6,iy,iw,ih,.8,.8,'F')}}x+=cols[2].w;
+      doc.setFont('helvetica','bold');doc.setFontSize(8.5);doc.setTextColor(...INK);if(!st.set){const sn=(SETS[c.set]?.name)||c.setName||'';doc.text(fit(name,cols[3].w-2),x+1,y-1.7);doc.setFont('helvetica','normal');doc.setFontSize(6.8);doc.setTextColor(...MUTE);doc.text(fit(sn,cols[3].w-2),x+1,y+2.1)}else doc.text(fit(name,cols[3].w-2),x+1,y);x+=cols[3].w;
+      doc.setFont('helvetica','normal');doc.setFontSize(7.8);doc.setTextColor(60,56,50);doc.text(fit(type,cols[4].w-2),x+1,y);x+=cols[4].w;
+      doc.text(fit(team,cols[5].w-2),x+1,y);x+=cols[5].w;
+      const rl=rarLbl(c)||'',rc=rarRGB(rl);doc.setFillColor(...rc);doc.circle(x+2,y-1.1,1,'F');doc.text(fit(rl,cols[6].w-5),x+4.2,y);x+=cols[6].w;
+      if(hasCirc&&c.circ){doc.setTextColor(...MUTE);doc.text('/'+Number(c.circ).toLocaleString('en-GB'),x+cols[7].w-1,y,{align:'right'})}
+      doc.setDrawColor(...LINE);doc.setLineWidth(.15);doc.line(M,top+RH,W-M,top+RH);y=top+RH}
+    const tot=doc.getNumberOfPages();for(let i=1;i<=tot;i++){doc.setPage(i);doc.setFillColor(...GOLD);doc.rect(M,H-12,W-2*M,.5,'F');doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(...INK);doc.text('COLLECTESPORTS.COM',M,H-7);doc.setFont('helvetica','normal');doc.setTextColor(...MUTE);doc.text('Legends compete. Legends collect.',M+36,H-7);doc.text(`Page ${i} of ${tot}`,W-M,H-7,{align:'right'})}
+    doc.save(('Collect Esports checklist '+(s?s.name:st.q||'all cards')).replace(/[^A-Za-z0-9 ._-]+/g,' ').replace(/\s+/g,' ').trim().slice(0,90)+'.pdf');
+  }catch(e){alert(e.message||'Something went wrong making the PDF.')}
+  finally{btn.disabled=false;btn.lastChild.textContent=lbl}}
+$('pdfBtn').onclick=exportPdf;
 const fold=new Set();
 $('moreBtn').onclick=()=>{st.limit+=120;renderList()};
 /* inside a set every card is shown at once; only the all-cards and search views page */

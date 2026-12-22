@@ -74,7 +74,7 @@ peripherals/ jerseys/ coins/   each section: index.html, share.jpg, data/items.j
 | Section | Artifact slug |
 |---|---|
 | Trading Cards | `322d3657-3358-4c07-bf53-00c394f878e0` (public) |
-| Peripherals | not made yet |
+| Peripherals | `d9bb738c-e746-4e3a-9263-e6ba1fafd757` (private) |
 | Jerseys | not made yet |
 | Coins | not made yet |
 

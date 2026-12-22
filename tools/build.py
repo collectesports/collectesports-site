@@ -1,11 +1,23 @@
-"""Build the live website from the working copy of the Collect Esports set lists.
-usage: python3 tools/build.py <source folder> <repo folder>
-Copies index.html, data/ and img/, swaps preview-only parts for their live versions."""
-import os, re, shutil, sys
-src, dst = sys.argv[1], sys.argv[2]
-for d in ('data', 'img'):
-    if os.path.isdir(os.path.join(dst, d)): shutil.rmtree(os.path.join(dst, d))
-    shutil.copytree(os.path.join(src, d), os.path.join(dst, d))
+"""Build the live Trading Cards site from the editable source.
+usage (from the repo root):  python3 tools/build.py
+Reads source/index.html and source/data/, writes the live index.html, data/, sets/, brands/, og/,
+trading-cards/, kolex/, search/, 404.html, sitemap.xml and robots.txt.
+Pictures live in img/ only (one copy, used by the preview and the live site).
+It never touches the other sections (peripherals/, jerseys/, coins/): those belong to their own chats."""
+import hashlib, os, re, shutil, sys
+ROOT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else '.')
+src, dst = os.path.join(ROOT, 'source'), ROOT
+SECTIONS = ('peripherals', 'jerseys', 'coins')   # owned by other chats: read-only here
+def snapshot():
+    out = {}
+    for s in SECTIONS:
+        for d, _, fs in os.walk(os.path.join(dst, s)):
+            for f in fs:
+                q = os.path.join(d, f); out[q] = hashlib.sha1(open(q, 'rb').read()).hexdigest()
+    return out
+before = snapshot()
+if os.path.isdir(os.path.join(dst, 'data')): shutil.rmtree(os.path.join(dst, 'data'))
+shutil.copytree(os.path.join(src, 'data'), os.path.join(dst, 'data'))
 h = open(os.path.join(src, 'index.html'), encoding='utf-8').read()
 h = re.sub(r'/?_blob/6fd51b3077f999e265ee19b2540e2e21', 'img/logo.png', h)
 h, n = re.subn(r"\s*if\(h==='export'\)\{show\('vExport'\);[^\n]*?return\}", '', h); assert n == 1, 'export route'
@@ -31,7 +43,7 @@ import sys; sys.path.insert(0, os.path.dirname(__file__)); import og
 if os.path.isdir(os.path.join(dst, 'og')): shutil.rmtree(os.path.join(dst, 'og'))
 def share(key, title, sub, art=None, plate=None):
     rel = f'og/{key}.jpg'
-    og.make(os.path.join(dst, rel), title, sub, os.path.join(src, 'img', 'logo.png'), art, plate)
+    og.make(os.path.join(dst, rel), title, sub, os.path.join(dst, 'img', 'logo.png'), art, plate)
     return rel
 def page(path, title, desc, image=None):
     t, d = H.escape(title), H.escape(desc)
@@ -50,9 +62,10 @@ def page(path, title, desc, image=None):
     open(os.path.join(folder, 'index.html'), 'w', encoding='utf-8').write(out)
     return out
 for d in ('sets', 'brands', 'trading-cards', 'kolex', 'search'):
+    assert d not in SECTIONS
     if os.path.isdir(os.path.join(dst, d)): shutil.rmtree(os.path.join(dst, d))
 urls = ['/', '/trading-cards/', '/kolex/']
-P = lambda r: os.path.join(src, r)
+P = lambda r: os.path.join(dst, r)
 mix = [P(sets[k]['box']) for k in ('owl-2020-series-2', 'kc-blue-rising', 'cs-2025-undisputed') if k in sets and sets[k].get('box')]
 kmix = [P(s['box']) for k, s in sets.items() if (s.get('brand') or 'kolex') == 'kolex' and s.get('box') and not s.get('parent')][:3]
 nsets = sum(1 for s in sets.values() if not s.get('parent'))
@@ -80,8 +93,10 @@ for sid, s in sets.items():
     sub = '  ·  '.join(x for x in (bn, str(s['year']) if s.get('year') else '', f'{n:,} cards' if n else 'Checklist coming soon') if x)
     page(f'/sets/{sid}/', f'{s["name"]} checklist | {bn} | Collect Esports', desc, share('set-' + sid, s['name'], sub, P(s['box']) if s.get('box') else None))
     if not s.get('parent'): urls.append(f'/sets/{sid}/')
+urls += [f'/{s}/' for s in SECTIONS if os.path.exists(os.path.join(dst, s, 'index.html'))]
 open(os.path.join(dst, 'sitemap.xml'), 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'<url><loc>{SITE}{u}</loc></url>\n' for u in urls) + '</urlset>\n')
-open(os.path.join(dst, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n')
+open(os.path.join(dst, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\nDisallow: /source/\nDisallow: /tools/\nSitemap: {SITE}/sitemap.xml\n')
 print('pages', len(urls), 'in sitemap')
 open(os.path.join(dst, '.nojekyll'), 'w').close()
+assert snapshot() == before, 'the build changed another section; it must not'
 print('built', len(h), 'bytes')

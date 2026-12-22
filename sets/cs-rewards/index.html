@@ -66,7 +66,8 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
 .top nav{display:flex;gap:4px;flex-wrap:wrap}
 .top nav a{color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:1px;padding:10px 12px;border-radius:4px}
 .top nav a:hover{background:var(--panel2)}
-@media(max-width:620px){.top nav{display:flex;gap:0;flex-wrap:nowrap}.top nav a{padding:8px 7px;font-size:13px;letter-spacing:.5px;white-space:nowrap}}
+@media(max-width:980px){.top nav a{padding:10px 8px;letter-spacing:.5px}}
+@media(max-width:760px){.top .wrap{flex-wrap:wrap;gap:0 16px;padding-bottom:4px}.top nav{display:flex;gap:0;flex-wrap:nowrap;width:100%;overflow-x:auto;scrollbar-width:none;margin:0 -8px}.top nav::-webkit-scrollbar{display:none}.top nav a{padding:8px;font-size:13px;letter-spacing:.5px;white-space:nowrap}}
 </style>
 <header class="top">
   <div class="wrap">
@@ -74,7 +75,7 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
       <img src="img/logo.png" alt="">
       <b><span>COLLECT</span><span>ESPORTS</span></b>
     </a>
-    <nav><a href="#home">Home</a><a href="#trading-cards">Trading cards</a></nav>
+    <nav><a href="#home">Home</a><a href="#trading-cards">Trading cards</a><a href="#peripherals" data-live="/peripherals/">Peripherals</a><a href="#jerseys" data-live="/jerseys/">Jerseys</a><a href="#coins" data-live="/coins/">Coins</a></nav>
   </div>
 </header>
 
@@ -117,6 +118,14 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
 .bt h2{font-size:24px;letter-spacing:1.5px;margin-top:12px}
 .bt small{color:var(--mute);font-weight:600;font-size:15px}
 .bt .live{color:var(--gold)}
+.secs{padding-block:clamp(28px,5vw,56px) 8px}.secs>h2{font-size:clamp(30px,4vw,44px);letter-spacing:2px;margin-bottom:16px}
+.sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}@media(max-width:860px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sxp{aspect-ratio:4/3;background:radial-gradient(70% 70% at 50% 40%,#2a210d,#0f0e0c)}.sxp img{object-fit:contain;padding:10%}
+.sxp.ico{color:var(--gold)}.sxp.ico svg{width:38%;height:auto;filter:drop-shadow(0 0 18px rgb(245 178 26/.35))}
+.bt.soon small{letter-spacing:2px;text-transform:uppercase;font-size:13px;font-weight:700}
+.soonw{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center}.soonw .plate{border:1px solid var(--line)}
+.eyebrow{color:var(--gold)!important;font-weight:700;letter-spacing:4px;text-transform:uppercase;font-size:14px!important;margin:0 0 6px!important}
+@media(max-width:640px){.soonw{grid-template-columns:1fr}.soonw .plate{max-width:240px}}
 .bpage{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center;padding-block:28px 56px}
 .bpage h2{font-size:clamp(36px,5vw,58px);letter-spacing:2px}
 .bpage p{color:var(--mute);font-size:18px;max-width:52ch}
@@ -193,6 +202,15 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
     <div class="photo"><img src="img/home-booth.webp" alt="Card opening at the Kolex booth at an esports event" width="1400" height="933"></div>
     <div class="ctaw"><a class="cta" id="joinBtn" href="https://discord.gg/y9gt3vUe4S" target="_blank" rel="noopener">Join the community</a></div>
   </div></div>
+  <div class="wrap secs">
+    <h2>Explore</h2>
+    <div class="sgrid">
+      <a class="bt sx" href="#trading-cards"><span class="plate sxp"><img src="img/box/cs-2025-undisputed.webp" alt="" loading="lazy"></span><h2>Trading cards</h2><small class="live">Checklists for every set</small></a>
+      <a class="bt sx soon" href="#peripherals" data-live="/peripherals/"><span class="plate sxp ico"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="8" width="24" height="44" rx="12" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M32 8v14M20 24h24" stroke="currentColor" stroke-width="3.5"/><rect x="29.5" y="13" width="5" height="7" rx="2.5" fill="currentColor"/></svg></span><h2>Peripherals</h2><small>Coming soon</small></a>
+      <a class="bt sx soon" href="#jerseys" data-live="/jerseys/"><span class="plate sxp ico"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 9l-13 7-4 15 8 3 2-6v27h32V28l2 6 8-3-4-15-13-7c-1 5-5 8-9 8s-8-3-9-8z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M27 33h10M32 33v12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></span><h2>Jerseys</h2><small>Coming soon</small></a>
+      <a class="bt sx soon" href="#coins" data-live="/coins/"><span class="plate sxp ico"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="3.5"/><circle cx="32" cy="32" r="15" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 3"/><path d="M32 22l3 6.5 7 .8-5.2 4.7 1.5 7L32 37.5 25.7 41l1.5-7-5.2-4.7 7-.8z" fill="currentColor"/></svg></span><h2>Coins</h2><small>Coming soon</small></a>
+    </div>
+  </div>
   <div class="wrap vid">
     <h2>The Future of Esports Collectibles</h2>
     <p>Discover the latest drops, exclusive behind-the-scenes content, and the vision driving our global community of collectors.</p>
@@ -207,6 +225,13 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
     <h1>Trading cards</h1>
     <p>Esports trading cards from every publisher and team in one place. Pick a brand to see its sets, products and full checklists.</p>
     <div id="brandGrid"></div>
+  </div>
+</section>
+<section class="hub" id="vSoon" hidden>
+  <img class="wm" src="img/logo.png" alt="" aria-hidden="true">
+  <div class="wrap soonw">
+    <span class="plate sxp ico" id="soonIco"></span>
+    <div><p class="eyebrow">Coming soon</p><h1 id="soonName"></h1><p id="soonText"></p><a class="back" href="#home">‹ Back to home</a></div>
   </div>
 </section>
 <section id="vBrand" hidden><div class="wrap bpage"><div id="bLogo"></div><div><h2 id="bName"></h2><p id="bText"></p><a class="back" href="#trading-cards">‹ All trading cards</a></div></div><div class="wrap" id="bSets" hidden></div></section>
@@ -633,10 +658,13 @@ const pathToKey=p=>{p=p.replace(/\/+$/,'').replace(/\/index\.html$/,'');let m;if
 const routeKey=()=>{const h=location.hash.slice(1);if(!CLEAN)return h;if(h){const u=keyToPath(h);if(u)history.replaceState(null,'',u);return h}return pathToKey(location.pathname)};
 if(CLEAN){document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const k=a.getAttribute('href').slice(1);if(location.hash==='#'+k)route();else location.hash=k});
   addEventListener('popstate',()=>{if(!location.hash){st.limit=120;route()}})}
+const SOON={peripherals:['Peripherals','Esports mice, keyboards, headsets and other gear used by pros and teams. This section is on its way.'],jerseys:['Jerseys','Team jerseys, kits and player-issue shirts from across esports. This section is on its way.'],coins:['Coins','Collectible esports coins and tokens. This section is on its way.']};
+if(CLEAN)for(const a of document.querySelectorAll('a[data-live]'))a.setAttribute('href',a.dataset.live);
 function route(){const h=routeKey();
-  const views=['vHomePage','vHub','vBrand','vHome','vList','heroBand'],show=(...v)=>views.forEach(x=>$(x).hidden=!v.includes(x));
+  const views=['vHomePage','vHub','vSoon','vBrand','vHome','vList','heroBand'],show=(...v)=>views.forEach(x=>$(x).hidden=!v.includes(x));
   if(!h||h==='home'){show('vHomePage');crumbs([]);navOn('home');document.title='Collect Esports';homeVideo();scrollTo({top:0});return}
   if(h==='join'){history.replaceState(null,'',CLEAN?location.pathname:location.pathname+location.search+'#home');window.open('https://discord.gg/y9gt3vUe4S','_blank','noopener');return}
+  if(SOON[h]){const s=SOON[h];show('vSoon');navOn(h);$('soonIco').innerHTML=document.querySelector(`.sgrid a[href="#${h}"] .plate`).innerHTML;$('soonName').textContent=s[0];$('soonText').textContent=s[1];crumbs([['Home','#home'],[s[0],'#'+h]]);document.title=s[0]+' · Collect Esports';scrollTo({top:0});return}
   if(h==='trading-cards'){show('vHub');navOn('trading-cards');renderHub();crumbs([['Home','#home'],['Trading cards','#trading-cards']]);document.title='Collect Esports trading cards';scrollTo({top:0});return}
   if(h.startsWith('brand-')){const b=BRANDS.find(x=>'brand-'+x.id===h);if(b){show('vBrand');navOn('trading-cards');$('bLogo').innerHTML=plate(b);$('bName').textContent=b.name;const bs=topSets(b.id);$('bText').textContent=bs.length?`${bs.length} set${bs.length>1?'s':''} so far. Pick one to see its full checklist.`:`Set lists and products for ${b.name} trading cards are coming soon.`;{const gs=new Map();for(const k of b.secs||[])gs.set(k,[]);for(const t of bs)(gs.get(t[1].category)||gs.set(t[1].category,[]).get(t[1].category)).push(t);$('bSets').innerHTML=[...gs.keys()].sort((x,y)=>b.secs?(b.secs.indexOf(x)+1||99)-(b.secs.indexOf(y)+1||99):az(x,y)).map(k=>`<section class="yr"><h3 class="yrh"><span>${esc(k)}</span><small>${gs.get(k).length?gs.get(k).length+' set'+(gs.get(k).length>1?'s':''):'Sets coming soon'}</small></h3><div class="setgrid">${gs.get(k).sort((a,b)=>(b[1].year??0)-(a[1].year??0)||az(b[1].name,a[1].name)).map(setTile).join('')}</div></section>`).join('')}$('bSets').hidden=!bs.length&&!b.secs;crumbs([['Home','#home'],['Trading cards','#trading-cards'],[b.name,'']]);scrollTo({top:0});return}}
   const sb=h.startsWith('set-')&&SETS[h.slice(4)]?brandOf(h.slice(4)):'kolex',SB=BRANDS.find(x=>x.id===sb)||BRANDS[0],bh=sb==='kolex'?'#kolex':'#brand-'+sb;

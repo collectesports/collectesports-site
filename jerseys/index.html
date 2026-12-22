@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jerseys | Collect Esports</title>
+<meta name="description" content="Team jerseys, kits and player-issue shirts from across esports. This section is on its way.">
+<link rel="canonical" href="https://collectesports.com/jerseys/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Collect Esports">
+<meta property="og:title" content="Jerseys | Collect Esports">
+<meta property="og:description" content="Team jerseys, kits and player-issue shirts from across esports. This section is on its way.">
+<meta property="og:url" content="https://collectesports.com/jerseys/">
+<meta property="og:image" content="https://collectesports.com/jerseys/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jerseys | Collect Esports">
+<meta name="twitter:description" content="Team jerseys, kits and player-issue shirts from across esports. This section is on its way.">
+<meta name="twitter:image" content="https://collectesports.com/jerseys/share.jpg">
+<link rel="icon" href="/img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Shared Collect Esports look. Keep in step with source/index.html. */
+:root{color-scheme:dark;--bg:#0b0a09;--panel:#151412;--panel2:#1f1c16;--ink:#f4f1ea;--mute:#b3aa98;--line:#2b2410;--gold:#F5B21A;--gold2:#FFD04D;--goldink:#0a0a0a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.5 Rajdhani,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;line-height:1.05;margin:0;font-weight:400;text-transform:uppercase;letter-spacing:.5px}
+a{color:inherit}
+.top{position:sticky;top:0;z-index:5;background:rgb(10 10 10/.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand img{width:52px;height:43px;object-fit:contain;flex:none}
+.brand b{display:flex;flex-direction:column;gap:3px;line-height:1;font-weight:400}
+.brand b>span:first-child{font:400 24px/1 Anton,Impact,sans-serif;letter-spacing:1.5px}
+.brand b>span+span{display:flex;align-items:center;gap:5px;font:700 11px/1 Rajdhani,sans-serif;letter-spacing:5px;color:var(--gold)}
+.brand b>span+span::before,.brand b>span+span::after{content:"";width:10px;height:2px;background:var(--gold)}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:1px;padding:10px 12px;border-radius:4px}
+.top nav a:hover{background:var(--panel2)}
+.top nav a[aria-current]{color:var(--gold);box-shadow:inset 0 -3px var(--gold)}
+@media(max-width:980px){.top nav a{padding:10px 8px;letter-spacing:.5px}}
+@media(max-width:760px){.top .wrap{flex-wrap:wrap;gap:0 16px;padding-bottom:4px}.top nav{display:flex;gap:0;flex-wrap:nowrap;width:100%;overflow-x:auto;scrollbar-width:none;margin:0 -8px}.top nav::-webkit-scrollbar{display:none}.top nav a{padding:8px;font-size:13px;letter-spacing:.5px;white-space:nowrap}}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-block:12px;font-weight:700;letter-spacing:1px;font-size:15px;color:var(--mute)}
+.crumbs a{color:var(--gold);text-decoration:none}
+.hub{position:relative;overflow:hidden;background:linear-gradient(#f5b21a0b 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,#f5b21a0b 1px,transparent 1px) 0 0/40px 40px,radial-gradient(75% 90% at 50% 0%,#1b160b 0,#0e0d0b 55%,#060606 100%);border-bottom:1px solid var(--line)}
+.hub::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 62%,#f5b21a10 62% 66%,transparent 66% 69%,#f5b21a1a 69% 70.5%,transparent 70.5%);pointer-events:none}
+.soonw{position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:32px;align-items:center;padding-block:clamp(36px,6vw,72px)}
+.plate{aspect-ratio:4/3;display:grid;place-items:center;border:1px solid var(--line);background:radial-gradient(70% 70% at 50% 40%,#2a210d,#0f0e0c);color:var(--gold)}
+.plate svg{width:38%;height:auto;filter:drop-shadow(0 0 18px rgb(245 178 26/.35))}
+.eyebrow{color:var(--gold);font-weight:700;letter-spacing:4px;text-transform:uppercase;font-size:14px;margin:0 0 6px}
+.soonw h1{font-size:clamp(44px,7vw,84px);letter-spacing:3px}
+.soonw p.txt{color:#d9d1c1;max-width:60ch;margin:12px 0 22px;font-size:18px}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--gold);text-decoration:none;font-weight:700;letter-spacing:2px}
+@media(max-width:640px){.soonw{grid-template-columns:1fr}.plate{max-width:240px}}
+footer{padding-block:0 48px;color:var(--mute);font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-right:auto}
+footer .links a{color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:1px}
+.ticker{background:var(--gold);color:var(--goldink);font:400 clamp(18px,2.4vw,26px)/1 Anton,Impact,sans-serif;letter-spacing:2px;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:center;padding:14px 16px;margin-bottom:32px}
+.ticker i{width:10px;height:10px;background:var(--goldink);transform:rotate(45deg)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Collect Esports, home"><img src="/img/logo.png" alt=""><b><span>COLLECT</span><span>ESPORTS</span></b></a>
+    <nav><a href="/">Home</a><a href="/trading-cards/">Trading cards</a><a href="/peripherals/">Peripherals</a><a href="/jerseys/" aria-current="page">Jerseys</a><a href="/coins/">Coins</a></nav>
+  </div>
+</header>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span>Jerseys</span></nav></div>
+<main class="hub">
+  <div class="wrap soonw">
+    <span class="plate"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M23 9l-13 7-4 15 8 3 2-6v27h32V28l2 6 8-3-4-15-13-7c-1 5-5 8-9 8s-8-3-9-8z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M27 33h10M32 33v12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></span>
+    <div>
+      <p class="eyebrow">Coming soon</p>
+      <h1>Jerseys</h1>
+      <p class="txt">Team jerseys, kits and player-issue shirts from across esports. This section is on its way.</p>
+      <a class="back" href="/">‹ Back to home</a>
+    </div>
+  </div>
+</main>
+<footer>
+  <div class="ticker" aria-hidden="true"><span>LEGENDS COMPETE. LEGENDS COLLECT.</span><i></i><span>COLLECTESPORTS.COM</span></div>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://www.collectesports.com/">collectesports.com</a>
+      <a href="https://www.instagram.com/collectesports">Instagram</a>
+      <a href="https://x.com/CollectEsports">X</a>
+      <a href="https://www.youtube.com/@CollectEsports">YouTube</a>
+      <a href="https://www.tiktok.com/@esportscollectibles">TikTok</a>
+      <a href="https://discord.com/invite/XQbaE5XJuP">Discord</a>
+    </div>
+    <span>Names, logos and art belong to their owners.</span>
+  </div>
+</footer>
+</body>
+</html>

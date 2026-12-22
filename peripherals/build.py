@@ -11,7 +11,7 @@ e = lambda s: html.escape(str(s), quote=True)
 D = json.load(open(os.path.join(HERE, 'data/items.json'), encoding='utf-8'))
 PREVIEW = sys.argv[2] if len(sys.argv) > 2 and sys.argv[1] == '--preview' else None
 SITE = 'https://collectesports.com'
-INTRO = 'Esports mice, keyboards, headsets, controllers and mousepads made with teams, players and games. Pick a brand or a player to see their releases.'
+INTRO = 'Esports mice, keyboards, headsets, controllers and mousepads made with teams, players and games. Pick a brand, team, player or league to see their releases.'
 link = lambda k: ('#' + k if k else '#peripherals') if PREVIEW else '/peripherals/' + (k + '/' if k else '')
 pic = lambda p: p if PREVIEW else '/peripherals/' + p
 S = 'fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"'
@@ -42,7 +42,7 @@ def group(t, d, xs):
 def hub():
     return ('<main class="hub"><div class="wrap"><h1>Peripherals</h1><p>' + INTRO + '</p>'
         + group('Brands', 'The companies that make the gear.', D['brands'])
-        + group('Teams &amp; players', 'Teams and players who released their own collaborations.', D['people']) + '</div></main>')
+        + group('Teams, players &amp; leagues', 'Teams, players and leagues that released their own collaborations.', D['people']) + '</div></main>')
 def item(i):
     art = (f'<img src="{e(pic(i["img"]))}" alt="{e(i["name"])}" loading="lazy">' if i['img']
            else f'<svg viewBox="0 0 64 64" aria-hidden="true">{ICON[i["type"]]}</svg><small>Image coming soon</small>')

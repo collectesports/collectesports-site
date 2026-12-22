@@ -1,9 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<base href="/">
+<script>window.CE_CLEAN=1</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Collect Esports trading cards</title>
+<title>Collect Esports | Esports trading card checklists</title>
+<meta name="description" content="Checklists for esports trading cards from Kolex, Upper Deck Esports, Riot Games, Glorious Soul, Gentle M8s, Karmine Corp and more, with card pictures, rarities and circulation.">
+<link rel="canonical" href="https://collectesports.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Collect Esports">
+<meta property="og:title" content="Collect Esports | Esports trading card checklists">
+<meta property="og:description" content="Checklists for esports trading cards from Kolex, Upper Deck Esports, Riot Games, Glorious Soul, Gentle M8s, Karmine Corp and more, with card pictures, rarities and circulation.">
+<meta property="og:url" content="https://collectesports.com/">
+<meta property="og:image" content="https://collectesports.com/img/logo.png">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="claude:search" content="Collect Esports trading cards hub: esports trading card brands such as Kolex, Upper Deck Esports, Bault, Gentle M8s, Karmine Corp, Shining Soul and Gen.G shown as a grid of logos. Each brand opens its own page; Kolex has full set lists for Counter-Strike, CS China, EWC and Kolex Go with card pictures, search, filters and rarity sections. Dark trading-card styling with gold accents, like a TCG database.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
@@ -608,18 +619,25 @@ function navOn(k){for(const a of document.querySelectorAll('.top nav a'))a.getAt
 function crumbs(parts){$('crumbs').parentNode.hidden=!parts.length;$('crumbs').innerHTML=parts.map(([t,u],i)=>i<parts.length-1?`<a href="${u}">${esc(t)}</a><span aria-hidden="true">›</span>`:`<span aria-current="page">${esc(t)}</span>`).join('')}
 
 /* ---------- search + routing ---------- */
-$('gForm').onsubmit=e=>{e.preventDefault();st.q=$('gq').value;st.loose=false;$('q').value=st.q;st.type=st.rar=st.team='';st.limit=120;if(location.hash==='#all')route();else location.hash='all'};
-function route(){const h=location.hash.slice(1);
+$('gForm').onsubmit=e=>{e.preventDefault();st.q=$('gq').value;st.loose=false;$('q').value=st.q;st.type=st.rar=st.team='';st.limit=120;if(routeKey()==='all'&&!location.hash)route();else if(location.hash==='#all')route();else location.hash='all'};
+/* live site: clean addresses (/sets/<id>/ etc.); the preview keeps # addresses */
+const CLEAN=!!window.CE_CLEAN;
+const keyToPath=k=>!k||k==='home'?'/':k==='trading-cards'?'/trading-cards/':k==='kolex'?'/kolex/':k==='all'?'/search/':k.startsWith('brand-')?'/brands/'+k.slice(6)+'/':k.startsWith('set-')?'/sets/'+k.slice(4)+'/':null;
+const pathToKey=p=>{p=p.replace(/\/+$/,'').replace(/\/index\.html$/,'');let m;if(!p)return'';if(p==='/trading-cards')return'trading-cards';if(p==='/kolex')return'kolex';if(p==='/search')return'all';if(m=p.match(/^\/brands\/([^/]+)$/))return'brand-'+m[1];if(m=p.match(/^\/sets\/([^/]+)$/))return'set-'+m[1];return'home'};
+const routeKey=()=>{const h=location.hash.slice(1);if(!CLEAN)return h;if(h){const u=keyToPath(h);if(u)history.replaceState(null,'',u);return h}return pathToKey(location.pathname)};
+if(CLEAN){document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();const k=a.getAttribute('href').slice(1);if(location.hash==='#'+k)route();else location.hash=k});
+  addEventListener('popstate',()=>{if(!location.hash){st.limit=120;route()}})}
+function route(){const h=routeKey();
   const views=['vHomePage','vHub','vBrand','vHome','vList','heroBand'],show=(...v)=>views.forEach(x=>$(x).hidden=!v.includes(x));
   if(!h||h==='home'){show('vHomePage');crumbs([]);navOn('home');document.title='Collect Esports';homeVideo();scrollTo({top:0});return}
-  if(h==='join'){history.replaceState(null,'',location.pathname+location.search+'#home');window.open('https://discord.gg/y9gt3vUe4S','_blank','noopener');return}
+  if(h==='join'){history.replaceState(null,'',CLEAN?location.pathname:location.pathname+location.search+'#home');window.open('https://discord.gg/y9gt3vUe4S','_blank','noopener');return}
   if(h==='trading-cards'){show('vHub');navOn('trading-cards');renderHub();crumbs([['Home','#home'],['Trading cards','#trading-cards']]);document.title='Collect Esports trading cards';scrollTo({top:0});return}
   if(h.startsWith('brand-')){const b=BRANDS.find(x=>'brand-'+x.id===h);if(b){show('vBrand');navOn('trading-cards');$('bLogo').innerHTML=plate(b);$('bName').textContent=b.name;const bs=topSets(b.id);$('bText').textContent=bs.length?`${bs.length} set${bs.length>1?'s':''} so far. Pick one to see its full checklist.`:`Set lists and products for ${b.name} trading cards are coming soon.`;{const gs=new Map();for(const k of b.secs||[])gs.set(k,[]);for(const t of bs)(gs.get(t[1].category)||gs.set(t[1].category,[]).get(t[1].category)).push(t);$('bSets').innerHTML=[...gs.keys()].sort((x,y)=>b.secs?(b.secs.indexOf(x)+1||99)-(b.secs.indexOf(y)+1||99):az(x,y)).map(k=>`<section class="yr"><h3 class="yrh"><span>${esc(k)}</span><small>${gs.get(k).length?gs.get(k).length+' set'+(gs.get(k).length>1?'s':''):'Sets coming soon'}</small></h3><div class="setgrid">${gs.get(k).sort((a,b)=>(b[1].year??0)-(a[1].year??0)||az(b[1].name,a[1].name)).map(setTile).join('')}</div></section>`).join('')}$('bSets').hidden=!bs.length&&!b.secs;crumbs([['Home','#home'],['Trading cards','#trading-cards'],[b.name,'']]);scrollTo({top:0});return}}
   const sb=h.startsWith('set-')&&SETS[h.slice(4)]?brandOf(h.slice(4)):'kolex',SB=BRANDS.find(x=>x.id===sb)||BRANDS[0],bh=sb==='kolex'?'#kolex':'#brand-'+sb;
   document.title=(sb==='kolex'?'Kolex set lists':SB.name+' set lists')+' · Collect Esports';navOn('trading-cards');
-  if(h.startsWith('set-')&&SETS[h.slice(4)]){if(st.set!==h.slice(4)){st.type=st.rar=st.team='';st.q='';$('q').value=''}st.set=h.slice(4);st.view='list'}
+  if(h.startsWith('set-')&&SETS[h.slice(4)]){document.title=SETS[h.slice(4)].name+' checklist · '+SB.name+' · Collect Esports';if(st.set!==h.slice(4)){st.type=st.rar=st.team='';st.q='';$('q').value=''}st.set=h.slice(4);st.view='list'}
   else if(h==='all'){st.set='';st.view='list'}
-  else{st.view='home';if(h!=='kolex'&&h)history.replaceState(null,'','#kolex')}
+  else{st.view='home';if(h!=='kolex'&&h)history.replaceState(null,'',CLEAN?'/kolex/':'#kolex')}
   show(...(st.view==='home'?['vHome','heroBand']:['vList']));
   $('lBack').href=bh;$('lBack').textContent='‹ All '+SB.name+' sets';
   crumbs(st.view==='home'?[['Home','#home'],['Trading cards','#trading-cards'],['Kolex','']]:[['Home','#home'],['Trading cards','#trading-cards'],[SB.name,bh],[st.set?shortSet(SETS[st.set].name):st.q?'Search results':'All cards','']]);
@@ -636,7 +654,7 @@ if(hot)hot.snapshot(()=>({cat:st.cat,q:st.q,type:st.type,rar:st.rar,team:st.team
 /* ---------- load ---------- */
 async function start(d){Object.assign(st,d||{});$('q').value=st.q||'';
   $('setGrid').innerHTML='<div class="empty">Loading the card checklist…</div>';
-  if(!location.hash||location.hash==='#home')route();
+  if(routeKey()===''||routeKey()==='home')route();
   try{const [s,c,a,u]=await Promise.all([fetch('data/sets.json').then(r=>r.json()),fetch('data/cards.json').then(r=>r.json()),fetch('img/index.json').then(r=>r.ok?r.json():{}).catch(()=>({})),fetch('img/ud-index.json').then(r=>r.ok?r.json():{}).catch(()=>({}))]);
     SETS=s;ART=Object.assign({},a||{},u||{});
     CARDS=c.map(([id,set,name,player,team,type,rarity,circ,year,sn,from,also,cp,ord])=>({id,set,name,player,team,type,rarity,circ,year,sn,from:from||'',also:also||[],cat:type,cp:cp??null,ord:ord??null,no:(String(name).match(/ #(\S+) /)||[])[1]||''}));

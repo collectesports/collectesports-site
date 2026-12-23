@@ -22,7 +22,7 @@ the rights to the card data and pictures used here.
 
 | Section | Live address | Files this section's chat may change |
 |---|---|---|
-| Trading Cards | `/`, `/trading-cards/`, `/kolex/`, `/brands/…`, `/sets/…`, `/search/` | `source/`, `img/`, and everything `tools/build.py` writes (`index.html`, `404.html`, `data/`, `sets/`, `brands/`, `og/`, `trading-cards/`, `kolex/`, `search/`, `sitemap.xml`, `robots.txt`) |
+| Trading Cards | `/`, `/trading-cards/`, `/kolex/`, `/brands/…`, `/sets/…`, `/games/…`, `/search/` | `source/`, `img/`, and everything `tools/build.py` writes (`index.html`, `404.html`, `data/`, `sets/`, `brands/`, `og/`, `trading-cards/`, `kolex/`, `search/`, `games/`, `sitemap.xml`, `robots.txt`) |
 | Peripherals | `/peripherals/` | `peripherals/` only |
 | Jerseys | `/jerseys/` | `jerseys/` only |
 | Coins | `/coins/` | `coins/` only |
@@ -111,10 +111,16 @@ groupBy:'year'|'release', rarOrder:[highest tier first …], noYear, parent?}`. 
 **Brands** are the `BRANDS` array in `source/index.html`: `{id, g:'p'|'o', name, logo, bg, fit, secs?}`.
 `g:'p'` = card publishers, `g:'o'` = esports organisations. `secs` orders sections on the brand page.
 
+**Games** are the `GAMES` array in `source/index.html`: `{id, name, c, cats, sets?, not?, multi?}`. A set belongs to a
+game through its `category` (`cats`); `sets` adds single sets, `not` leaves sets out of the game (they stay on their
+brand page). `c` is the tile colour. Give every new category a game. `tools/build.py` reads this array and writes
+`/games/` and `/games/<id>/`, so keep each entry on one line in the same key order. The user asked to keep Rewards and
+Event Collector Cards out of Counter-Strike, and Blue Rising Promo out of Multi-game.
+
 **Pictures** are 10x10 sprite sheets of 240x336 cells, webp. Kolex: `img/sNN.webp` indexed by `img/index.json`.
 Everyone else: `img/s<letter>NN.webp` indexed by `img/ud-index.json` (`id: [sheet without the leading s, cell]`).
 Letters used: u, v, w, x, y, z (Upper Deck), g (Gentle M8s), i (Glorious Soul IVL), r (Riot), b (Blue Rising),
-d (Disguised), k (Dplus KIA). Pick an unused letter for a new brand. Boxes go in `img/box/<set id>.webp`
+d (Disguised), k (Dplus KIA), t (Teleca). Pick an unused letter for a new brand. Boxes go in `img/box/<set id>.webp`
 (transparent background), brand logos in `img/brands/<id>.webp`.
 Don't recompress the Kolex sheets: they are already as small as they can go without blur.
 

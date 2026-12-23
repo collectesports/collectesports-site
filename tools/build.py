@@ -1,7 +1,7 @@
 """Build the live Trading Cards site from the editable source.
 usage (from the repo root):  python3 tools/build.py
 Reads source/index.html and source/data/, writes the live index.html, data/, sets/, brands/, og/,
-trading-cards/, kolex/, search/, 404.html, sitemap.xml and robots.txt.
+trading-cards/, kolex/, search/, games/, 404.html, sitemap.xml and robots.txt.
 Pictures live in img/ only (one copy, used by the preview and the live site).
 It never touches the other sections (peripherals/, jerseys/, coins/): those belong to their own chats."""
 import hashlib, os, re, shutil, sys
@@ -61,7 +61,7 @@ def page(path, title, desc, image=None):
     os.makedirs(folder, exist_ok=True)
     open(os.path.join(folder, 'index.html'), 'w', encoding='utf-8').write(out)
     return out
-for d in ('sets', 'brands', 'trading-cards', 'kolex', 'search'):
+for d in ('sets', 'brands', 'trading-cards', 'kolex', 'search', 'games'):
     assert d not in SECTIONS
     if os.path.isdir(os.path.join(dst, d)): shutil.rmtree(os.path.join(dst, d))
 urls = ['/', '/trading-cards/', '/kolex/']
@@ -86,6 +86,38 @@ for bid, name in brands.items():
     page(f'/brands/{bid}/', f'{name} trading cards | Collect Esports', f'{name} esports trading card sets and products, with checklists and card pictures.',
          share('brand-' + bid, name, f'{kind}  ·  {nb} set' + ('' if nb == 1 else 's'), None, (P(lg.group(1)), bgc.group(1) if bgc else '#111') if lg else None))
     urls.append(f'/brands/{bid}/')
+# ---- games: read from the GAMES list in source/index.html, same rules as the page (cats + sets - not) ----
+block = re.search(r'const GAMES=\[(.*?)\];', h, re.S).group(1)
+games = []
+for m in re.finditer(r"\{id:'([^']+)',name:'([^']+)',c:'([^']+)'([^}]*)\}", block):
+    lst = lambda k: re.findall(r"'([^']+)'", (re.search(r'\b' + k + r':\[([^\]]*)\]', m.group(4)) or [''])[0])
+    games.append((m.group(1), m.group(2), lst('cats'), lst('sets'), lst('not')))
+assert games and len(games) == block.count('{id:'), 'games list not read in full'
+# signature sets count as part of their main set, as groupSets() does on the page
+_ids = {(s.get('category'), s['name'].lower()): k for k, s in sets.items()}
+def is_sub(sid):
+    s = sets[sid]; m = re.match(r'^(.*?)\s+-\s+(?:promo\s+)?signatures?(?:\s+series)?$', s['name'], re.I)
+    if s.get('parent') or (m and _ids.get((s.get('category'), m.group(1).lower()), sid) != sid): return True
+    if not re.match(r'^signatures?( series)?$', s.get('setName') or '', re.I): return False
+    ts = {r[5] for r in cards if r[1] == sid}
+    pre = {re.sub(r'\s*signatures?$', '', t, flags=re.I).strip().lower() for t in ts}
+    return len(pre) == 1 and all(re.search(r'signatures?$', t, re.I) for t in ts) and any(
+        k != sid and y.get('category') == s.get('category') and y.get('year') == s.get('year') and (y.get('setName') or '').lower() in pre for k, y in sets.items())
+def in_game(g, sid): return sid in sets and sid not in g[4] and (sets[sid].get('category') in g[2] or sid in g[3])
+page('/games/', 'Trading cards by game | Collect Esports', 'Esports trading card sets sorted by game: ' + ', '.join(g[1] for g in games if g[0] != 'multi-game') + ' and more.',
+     share('games', 'Trading cards by game', f'{len(games)} games and categories, every brand', mix))
+urls.append('/games/')
+for g in games:
+    gs = [k for k, s in sets.items() if in_game(g, k) and not is_sub(k)]
+    if not gs: continue
+    nc = sum(1 for r in cards if r[1] not in g[4] and in_game(g, r[10] if r[10] in sets else r[1]))
+    ns = f'{len(gs)} set' + ('' if len(gs) == 1 else 's')
+    boxes = [P(sets[k]['box']) for k in sorted(gs, key=lambda k: -(sets[k].get('year') or 0)) if sets[k].get('box')][:3]
+    names = list(dict.fromkeys(brands.get(sets[k].get('brand') or 'kolex', 'Kolex') for k in gs))
+    page(f'/games/{g[0]}/', f'{g[1]} trading cards | Collect Esports',
+         f'{g[1]} esports trading cards: {ns} from {", ".join(names)}' + (f', {nc:,} cards with checklists.' if nc else '. Checklists coming soon.'),
+         share('game-' + g[0], g[1] + ' cards', f'{ns}  ·  ' + (f'{nc:,} cards' if nc else 'Checklists coming soon'), boxes or None))
+    urls.append(f'/games/{g[0]}/')
 for sid, s in sets.items():
     bn = brands.get(s.get('brand') or 'kolex', 'Kolex')
     n = count.get(sid, 0)

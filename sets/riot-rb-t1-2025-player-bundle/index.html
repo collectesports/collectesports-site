@@ -106,6 +106,7 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
 .hub .wrap{padding-block:clamp(28px,5vw,60px) clamp(36px,5vw,64px)}
 .hub h1{font-size:clamp(44px,7vw,84px);letter-spacing:3px}
 .hub p{color:#d9d1c1;max-width:60ch;margin:12px 0 28px;font-size:18px}
+.hubtop{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap}.hubtop:has(.hubtot:not([hidden])){margin-bottom:34px}.hubtop>div{flex:1 1 380px;min-width:0}.hub .hubtot{margin:0;max-width:none;text-align:right;line-height:1}.hubtot[hidden]{display:none}.hubtot b{display:block;font:400 clamp(72px,10vw,128px)/1 Anton,Impact,sans-serif;color:#F5B21A;letter-spacing:2px}.hubtot span{display:block;margin-top:10px;font-weight:700;font-size:20px;letter-spacing:2px;color:#f4efe4}@media(max-width:700px){.hub .hubtot{flex-basis:100%;text-align:left;display:flex;align-items:center;gap:14px}.hubtot[hidden]{display:none!important}.hubtot b{font-size:60px}.hubtot span{margin:0;font-size:18px}}
 .brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
 .bt{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:linear-gradient(180deg,#171511,#0f0e0c);border:1px solid var(--line);border-radius:2px;padding:10px 10px 14px;position:relative}
 .bt:hover{border-color:var(--gold)}.bt:hover h2{color:var(--gold2)}
@@ -231,9 +232,9 @@ label{display:grid;gap:4px;font-size:14px;font-weight:600;color:var(--mute)}
 <section class="hub" id="vHub" hidden>
   <img class="wm" src="img/logo.png" alt="" aria-hidden="true">
   <div class="wrap">
-    <h1 id="hubName">Trading cards</h1>
+    <div class="hubtop"><div><h1 id="hubName">Trading cards</h1>
     <p id="hubText"></p>
-    <nav class="hsw" id="hubSw" aria-label="Browse trading cards"><a href="#trading-cards">All trading cards</a><a href="#games">Games</a></nav>
+    <nav class="hsw" id="hubSw" aria-label="Browse trading cards"><a href="#trading-cards">All trading cards</a><a href="#games">Games</a></nav></div><p class="hubtot" id="hubTot" hidden><b id="hubTotN"></b><span>Total Sets recorded!</span></p></div>
     <div id="brandGrid"></div>
   </div>
 </section>
@@ -692,7 +693,7 @@ function renderGame(g){const bs=gameSets(g),by=new Map();for(const t of bs){cons
   $('bText').textContent=`${bs.length} set${bs.length===1?'':'s'} from ${by.size} brand${by.size===1?'':'s'}. `+(g.multi?'These sets feature more than one game, or belong to a team\u2019s own card game.':'Pick one to see its checklist.');
   $('bSets').innerHTML=BRANDS.filter(b=>by.has(b.id)).map(b=>{const l=by.get(b.id).sort((x,y)=>(y[1].year??0)-(x[1].year??0)||az(y[1].name,x[1].name));return`<section class="yr"><h3 class="yrh"><span>${esc(b.name)}</span><small>${l.length} set${l.length>1?'s':''}</small></h3><div class="setgrid">${l.map(setTile).join('')}</div></section>`}).join('');$('bSets').hidden=false}
 const plate=b=>b.logo?`<span class="plate${b.fit?' fit':''}" style="--pb:${b.bg}"><img src="${esc(b.logo)}" alt="${esc(b.name)} logo" loading="lazy"></span>`:`<span class="plate ph"><span><b>${esc(b.name.toUpperCase())}</b><small>LOGO COMING SOON</small></span></span>`;
-function renderHub(games){$('hubName').textContent=games?'Games':'Trading cards';$('hubText').textContent=games?GTEXT+' Pick a game to see its sets from every brand.':'Esports trading cards from every publisher and team in one place. Pick a brand or a game to see its sets, products and full checklists.';
+function renderHub(games){$('hubTot').hidden=!!games;$('hubTotN').textContent=topSets('any').length.toLocaleString('en-GB');$('hubName').textContent=games?'Games':'Trading cards';$('hubText').textContent=games?GTEXT+' Pick a game to see its sets from every brand.':'Esports trading cards from every publisher and team in one place. Pick a brand or a game to see its sets, products and full checklists.';
   for(const a of $('hubSw').children)a.getAttribute('href')===(games?'#games':'#trading-cards')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   if(games){$('brandGrid').innerHTML=`<div class="brands">${GAMES.filter(g=>gameSets(g).length).map(gameTile).join('')}</div>`;return}
   const tile=b=>{const n=topSets(b.id).length,cc=CARDS.filter(c=>brandOf(c.set)===b.id).length;return`<a class="bt" href="#${b.id==='kolex'?'kolex':'brand-'+b.id}">${plate(b)}<h2>${esc(b.name)}</h2><small>${n?`${n} set${n>1?'s':''} · ${cc?cc.toLocaleString('en-GB')+' cards':'checklists coming soon'}`:'Sets coming soon'}</small><span class="st ${cc?'on">LIVE':'off">SOON'}</span></a>`};

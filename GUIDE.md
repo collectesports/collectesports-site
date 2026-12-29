@@ -69,6 +69,22 @@ peripherals/ jerseys/ coins/   each section: index.html, share.jpg, data/items.j
 - `source/index.html` contains preview-only parts the build strips: the phone-preview button between
   `<!--preview-only-->` markers, the `#export` route, and the logo at `/_blob/6fd51b…` (becomes `img/logo.png`).
 
+### Trading Cards preview limits (read before publishing to it)
+
+The Trading Cards preview is nearly full: at most 512 files and 256 MB in all (501 files and about 250 MB on
+29 Dec 2026). The live site has no such limits. To make room, the preview differs from the repo:
+- Picture sheets with the letters e, m, n, u and v are stored **two sheets per file**, slightly more compressed:
+  `img/pv<letter>NN.webp` holds sheet 2×NN in its top half and sheet 2×NN+1 in its bottom half. Example:
+  `se00` + `se01` = `img/pve00.webp`. The preview does not have `img/s<letter>NN.webp` for these letters.
+- The preview's `index.html` has extra code to read those files (in `artHTML` and in the PDF's `sheet` function).
+- It also carries the Contributors menu link, home tile and picture, which are not in this repo yet.
+
+So **do not publish `source/index.html` straight over the preview's `index.html`**: pictures and the Contributors
+changes would disappear. Read the preview's current `index.html`, make the same change in it as in `source/index.html`,
+and publish that. Data files and new pictures are published as before. `img/s…` and `source/` in the repo stay
+in the normal format: never copy `pv…` files or that extra code into them.
+A new set with many pictures will not fit: ask the user about a second preview for new sets first.
+
 ### Preview artifacts
 
 | Section | Artifact slug |
@@ -120,7 +136,7 @@ Event Collector Cards out of Counter-Strike, and Blue Rising Promo out of Multi-
 **Pictures** are 10x10 sprite sheets of 240x336 cells, webp. Kolex: `img/sNN.webp` indexed by `img/index.json`.
 Everyone else: `img/s<letter>NN.webp` indexed by `img/ud-index.json` (`id: [sheet without the leading s, cell]`).
 Letters used: u, v, w, x, y, z (Upper Deck), g (Gentle M8s), i (Glorious Soul IVL), r (Riot), b (Blue Rising),
-d (Disguised), k (Dplus KIA), t (Teleca). Pick an unused letter for a new brand. Boxes go in `img/box/<set id>.webp`
+d (Disguised), k (Dplus KIA), t (Teleca), e (Buffun EWC 2026), m and n (1Play M7 Super and Elite). Pick an unused letter for a new brand. Boxes go in `img/box/<set id>.webp`
 (transparent background), brand logos in `img/brands/<id>.webp`.
 Don't recompress the Kolex sheets: they are already as small as they can go without blur.
 
